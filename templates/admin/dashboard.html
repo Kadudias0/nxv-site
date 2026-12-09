@@ -1,0 +1,28 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Visão geral{% endblock %}
+{% block body %}
+<h1>Visão geral</h1>
+{% if not pix_ok %}<div class="flash warn">⚠️ O Pix ainda não está configurado — a seção de doação mostra "em breve". <a href="{{ url_for('admin_settings') }}">Configurar agora →</a></div>{% endif %}
+<div class="kpis">
+  <div class="card kpi"><span>Visitas totais</span><b>{{ '{:,}'.format(visits).replace(',', '.') }}</b><small>{{ today }} hoje</small></div>
+  <div class="card kpi"><span>Pedidos novos</span><b>{{ new_inquiries }}</b><small><a href="{{ url_for('admin_inquiries', status='novo') }}">ver pedidos →</a></small></div>
+  <div class="card kpi"><span>Anúncios no ar</span><b>{{ live_ads }}</b><small><a href="{{ url_for('admin_ad_form') }}">+ novo anúncio</a></small></div>
+  <div class="card kpi"><span>Cliques em anúncios</span><b>{{ clicks }}</b><small>{{ impressions }} exibições{% if impressions %} · CTR {{ '%.1f'|format(clicks / impressions * 100) }}%{% endif %}</small></div>
+</div>
+<div class="card">
+  <h2>Visitas — últimos 14 dias</h2>
+  <div class="chart">
+    {% for d, v in series %}
+    <div class="col" title="{{ d|br_date }}: {{ v }} visitas"><i style="height: {{ (v / peak * 100)|round(1) }}%"></i><em>{{ v }}</em><small>{{ d[8:] }}/{{ d[5:7] }}</small></div>
+    {% endfor %}
+  </div>
+</div>
+<div class="card">
+  <h2>Últimos pedidos de anúncio</h2>
+  {% if recent %}
+  <table><thead><tr><th>Data</th><th>Nome</th><th>Contato</th><th>Tipo</th><th>Status</th></tr></thead><tbody>
+  {% for r in recent %}<tr><td>{{ r.created_at|br_date }}</td><td>{{ r.name }}</td><td>{{ r.contact }}</td><td>{{ r.ad_type }}</td><td><span class="badge {{ r.status }}">{{ INQUIRY_STATUS[r.status] }}</span></td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p class="muted">Nenhum pedido ainda. Eles aparecem aqui quando alguém preencher o formulário "Anuncie" do site.</p>{% endif %}
+</div>
+{% endblock %}

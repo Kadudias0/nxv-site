@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Painel{% endblock %} · NXV Admin</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}?v=3">
+</head>
+<body>
+  {% if session.admin %}
+  <aside class="side">
+    <a class="brand" href="{{ url_for('admin_dashboard') }}"><span class="mark">N</span> NXV <small>ADMIN</small></a>
+    <nav>
+      {% set ep = request.endpoint %}
+      <a href="{{ url_for('admin_dashboard') }}" class="{{ 'on' if ep == 'admin_dashboard' }}">📊 Visão geral</a>
+      <a href="{{ url_for('admin_inquiries') }}" class="{{ 'on' if ep == 'admin_inquiries' }}">✉️ Pedidos de anúncio</a>
+      <a href="{{ url_for('admin_ads') }}" class="{{ 'on' if ep in ('admin_ads', 'admin_ad_form') }}">📣 Anúncios</a>
+      <a href="{{ url_for('admin_characters') }}" class="{{ 'on' if ep in ('admin_characters', 'admin_character_form') }}">🐆 Personagens</a>
+      <a href="{{ url_for('admin_settings') }}" class="{{ 'on' if ep == 'admin_settings' }}">⚙️ Pix e configurações</a>
+    </nav>
+    <div class="side-foot">
+      <a href="{{ url_for('home') }}" target="_blank">↗ Ver o site</a>
+      <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button>Sair</button></form>
+    </div>
+  </aside>
+  {% endif %}
+  <main class="{{ 'main' if session.admin else 'main solo' }}">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block body %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/admin.js') }}?v=3"></script>
+</body>
+</html>

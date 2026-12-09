@@ -1,0 +1,37 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Pix e configurações{% endblock %}
+{% block body %}
+<h1>Pix e configurações</h1>
+<form method="post" class="form">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="card">
+    <h2>💠 Pix para doações</h2>
+    <p class="muted">Com esses dados o site gera um QR Code Pix e um código "copia e cola" válidos em qualquer banco. O dinheiro cai direto na sua conta.</p>
+    <div class="grid2">
+      <label>Tipo de chave<select name="pix_key_type">{% for k, v in KEY_TYPES.items() %}<option value="{{ k }}" {{ 'selected' if s.pix_key_type == k }}>{{ v }}</option>{% endfor %}</select></label>
+      <label>Chave Pix<input name="pix_key" value="{{ s.pix_key }}" placeholder="sua chave"></label>
+    </div>
+    <div class="grid2">
+      <label>Nome do recebedor (como no banco)<input name="pix_name" value="{{ s.pix_name }}" maxlength="25" placeholder="Ex.: Carlos Silva"></label>
+      <label>Cidade do recebedor<input name="pix_city" value="{{ s.pix_city }}" maxlength="15" placeholder="Ex.: Sao Paulo"></label>
+    </div>
+    <div class="grid2">
+      <label>Mensagem no Pix<input name="pix_description" value="{{ s.pix_description }}" maxlength="40"></label>
+      <label>Valores sugeridos (R$, separados por vírgula)<input name="pix_amounts" value="{{ s.pix_amounts }}"></label>
+    </div>
+    {% if preview %}
+    <div class="pix-preview">
+      <div class="qr">{{ preview.svg }}</div>
+      <div><b>✅ Pix funcionando.</b><p class="muted">Teste: abra o app do seu banco, leia este QR Code e confira se aparece o seu nome. Não precisa concluir o pagamento.</p><code class="payload">{{ preview.payload }}</code></div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>📣 Anúncios e contato</h2>
+    <label>E-mail comercial (aparece no site)<input name="contact_email" type="email" value="{{ s.contact_email }}" placeholder="contato@seudominio.com.br"></label>
+    <label>Tabela de preços (uma linha por item — aparece na seção Anuncie)<textarea name="ad_prices" rows="4">{{ s.ad_prices }}</textarea></label>
+    <label>Aviso no topo do site (deixe vazio para esconder)<input name="announcement" value="{{ s.announcement }}" maxlength="140" placeholder="Ex.: Novo personagem revelado em breve!"></label>
+  </div>
+  <div class="form-actions"><button class="btn primary">Salvar configurações</button></div>
+</form>
+{% endblock %}

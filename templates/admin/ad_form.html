@@ -1,0 +1,44 @@
+{% extends 'admin/layout.html' %}
+{% block title %}{{ 'Editar' if ad.id else 'Novo' }} anúncio{% endblock %}
+{% block body %}
+<div class="title-row"><h1>{{ 'Editar anúncio' if ad.id else 'Novo anúncio' }}</h1><a href="{{ url_for('admin_ads') }}">← Voltar</a></div>
+<form method="post" enctype="multipart/form-data" class="card form">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="grid2">
+    <label>Título (nome que aparece) *<input name="title" required maxlength="80" value="{{ ad.title or '' }}"></label>
+    <label>Anunciante<input name="advertiser" maxlength="80" value="{{ ad.advertiser or '' }}" placeholder="Ex.: Loja Exemplo"></label>
+  </div>
+  <label>Posição no site *
+    <select name="placement" id="placement">{% for k, v in PLACEMENTS.items() %}<option value="{{ k }}" {{ 'selected' if (ad.placement or 'banner') == k }}>{{ v }}</option>{% endfor %}</select>
+  </label>
+  <label id="charField">Personagem patrocinado
+    <select name="character_slug"><option value="">— escolha —</option>{% for c in characters %}<option value="{{ c.slug }}" {{ 'selected' if ad.character_slug == c.slug }}>{{ c.emoji }} {{ c.name }}</option>{% endfor %}</select>
+  </label>
+  <label>Link de destino (para onde o clique leva) *<input name="link" required value="{{ ad.link or '' }}" placeholder="https://..."></label>
+  <div class="grid2">
+    <label>Texto do botão<input name="cta" maxlength="30" value="{{ ad.cta or '' }}" placeholder="Conhecer"></label>
+    <label>Descrição curta<input name="description" maxlength="300" value="{{ ad.description or '' }}" placeholder="Aparece no patrocínio do personagem"></label>
+  </div>
+  <label>Imagem {% if ad.image %}(atual abaixo — envie outra para trocar){% endif %}
+    <input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif">
+    <small class="muted">Banner: ideal 1200 × 220 px. Logo de parceiro / patrocínio: imagem quadrada ou horizontal. Máx. 4 MB.</small>
+  </label>
+  {% if ad.image %}<div class="preview-img"><img src="{{ url_for('uploads', name=ad.image) }}" alt=""><label class="check"><input type="checkbox" name="remove_image"> remover imagem</label></div>{% endif %}
+  <div class="grid2">
+    <label>Começa em<input type="date" name="starts_on" value="{{ ad.starts_on or '' }}"></label>
+    <label>Termina em<input type="date" name="ends_on" value="{{ ad.ends_on or '' }}"></label>
+  </div>
+  <label class="check"><input type="checkbox" name="active" {{ 'checked' if ad.get('active', 1) }}> Anúncio ativo (publicado no site)</label>
+  <div class="form-actions">
+    <button class="btn primary">Salvar anúncio</button>
+    {% if ad.id %}<span class="muted">{{ ad.impressions }} exibições · {{ ad.clicks }} cliques</span>{% endif %}
+  </div>
+</form>
+{% if ad.id %}
+<form method="post" data-confirm="Excluir este anúncio definitivamente?" class="danger-zone">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="delete">
+  <button class="btn danger">Excluir anúncio</button>
+</form>
+{% endif %}
+
+{% endblock %}

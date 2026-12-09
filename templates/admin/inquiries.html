@@ -1,0 +1,35 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Pedidos de anúncio{% endblock %}
+{% block body %}
+<h1>Pedidos de anúncio</h1>
+<div class="tabs">
+  <a href="{{ url_for('admin_inquiries') }}" class="{{ 'on' if not status }}">Todos</a>
+  {% for k, v in INQUIRY_STATUS.items() %}<a href="{{ url_for('admin_inquiries', status=k) }}" class="{{ 'on' if status == k }}">{{ v }}</a>{% endfor %}
+</div>
+{% for r in rows %}
+<div class="card inquiry">
+  <div class="inq-head">
+    <div><b>{{ r.name }}</b> <span class="badge {{ r.status }}">{{ INQUIRY_STATUS[r.status] }}</span><br><small class="muted">#{{ r.id }} · {{ r.created_at|br_date }}</small></div>
+    <div class="inq-type">{{ r.ad_type }}{% if r.character_slug %} · {{ names.get(r.character_slug, r.character_slug) }}{% endif %}</div>
+  </div>
+  <dl>
+    <dt>Contato</dt><dd>{% if '@' in r.contact and ' ' not in r.contact and not r.contact.startswith('@') %}<a href="mailto:{{ r.contact }}">{{ r.contact }}</a>{% else %}{{ r.contact }}{% endif %}</dd>
+    {% if r.link %}<dt>Link</dt><dd>{{ r.link }}</dd>{% endif %}
+    {% if r.message %}<dt>Mensagem</dt><dd>{{ r.message|nl2br }}</dd>{% endif %}
+  </dl>
+  <div class="row-actions">
+    <form method="post" class="inline">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}">
+      <select name="status" data-autosubmit>{% for k, v in INQUIRY_STATUS.items() %}<option value="{{ k }}" {{ 'selected' if r.status == k }}>{{ v }}</option>{% endfor %}</select>
+    </form>
+    <a class="btn small primary" href="{{ url_for('admin_ad_form', pedido=r.id) }}">Criar anúncio a partir deste pedido →</a>
+    <form method="post" class="inline" data-confirm="Excluir este pedido?">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}"><input type="hidden" name="action" value="delete">
+      <button class="btn small danger">Excluir</button>
+    </form>
+  </div>
+</div>
+{% else %}
+<div class="card"><p class="muted">Nenhum pedido {{ 'com este status' if status else 'ainda' }}.</p></div>
+{% endfor %}
+{% endblock %}

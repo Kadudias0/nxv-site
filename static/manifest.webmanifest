@@ -1,0 +1,12 @@
+{
+  "name": "NXV — Arquivo do Universo",
+  "short_name": "NXV",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080713",
+  "theme_color": "#090817",
+  "icons": [
+    { "src": "/static/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/static/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

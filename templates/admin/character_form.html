@@ -1,0 +1,33 @@
+{% extends 'admin/layout.html' %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block body %}
+<div class="title-row"><h1>{{ c.emoji }} {{ c.name }}</h1><a href="{{ url_for('admin_characters') }}">← Voltar</a></div>
+<form method="post" enctype="multipart/form-data" class="card form">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="grid3">
+    <label>Nome *<input name="name" required value="{{ c.name }}"></label>
+    <label>Emoji (se não houver imagem)<input name="emoji" value="{{ c.emoji or '' }}" maxlength="8"></label>
+    <label>Cor de destaque<input type="color" name="accent" value="{{ c.accent or '#a46bff' }}"></label>
+  </div>
+  <div class="grid2">
+    <label>Espécie curta (no cartão)<input name="tag" value="{{ c.tag or '' }}"></label>
+    <label>Título / papel<input name="role" value="{{ c.role or '' }}"></label>
+  </div>
+  <label>Descrição da espécie<input name="species" value="{{ c.species or '' }}"></label>
+  <label>Biografia<textarea name="bio" rows="3">{{ c.bio or '' }}</textarea></label>
+  <div class="grid2">
+    <label>Habilidade / poder<textarea name="skill" rows="3">{{ c.skill or '' }}</textarea></label>
+    <label>História no universo<textarea name="story" rows="3">{{ c.story or '' }}</textarea></label>
+  </div>
+  <label>Nota (rodapé do perfil)<input name="note" value="{{ c.note or '' }}"></label>
+  <label>Atributos (barras) <input name="stats" value="{{ c.stats or '' }}" placeholder="Mobilidade:95,Ataque:70,Defesa:45,Controle:55">
+    <small class="muted">Formato Nome:valor (0–100), separados por vírgula. Deixe vazio para não exibir.</small></label>
+  <label>Arte do personagem<input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif"><small class="muted">Imagem quadrada, de preferência 600 × 600 px. Substitui o emoji no site.</small></label>
+  {% if c.image %}<div class="preview-img square"><img src="{{ url_for('uploads', name=c.image) }}" alt=""><label class="check"><input type="checkbox" name="remove_image"> remover imagem</label></div>{% endif %}
+  <div class="grid2">
+    <label>Ordem de exibição<input type="number" name="sort" value="{{ c.sort }}"></label>
+    <label class="check" style="align-self:end"><input type="checkbox" name="visible" {{ 'checked' if c.visible }}> Visível no site</label>
+  </div>
+  <div class="form-actions"><button class="btn primary">Salvar personagem</button><a href="{{ url_for('character_page', slug=c.slug) }}" target="_blank">Ver página ↗</a></div>
+</form>
+{% endblock %}

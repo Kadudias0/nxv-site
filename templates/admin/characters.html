@@ -1,0 +1,15 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Personagens{% endblock %}
+{% block body %}
+<h1>Personagens</h1>
+<p class="muted">Edite textos, cor, atributos e envie a arte oficial de cada personagem. As mudanças aparecem no site na hora.</p>
+<div class="char-grid">
+{% for c in rows %}
+  <a class="card char" href="{{ url_for('admin_character_form', slug=c.slug) }}" style="--accent: {{ c.accent }}">
+    <span class="face">{% if c.image %}<img src="{{ url_for('uploads', name=c.image) }}" alt="">{% else %}{{ c.emoji }}{% endif %}</span>
+    <b>{{ c.name }}</b><small>{{ c.role }}</small>
+    {% if not c.visible %}<span class="badge recusado">Oculto</span>{% endif %}
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

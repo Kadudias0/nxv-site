@@ -1,0 +1,498 @@
+{% set page_title = (selected.name ~ ' — ' ~ selected.role ~ ' | NXV') if selected else 'NXV — O Universo de Klep 22b' %}
+{% set page_desc = (selected.bio if selected else 'Conheça o universo NXV: personagens, lore, o mapa de Klep 22b, sistemas do jogo e como apoiar o projeto.') %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090817">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_desc|truncate(160) }}">
+  <link rel="canonical" href="{{ site_url() }}{{ selected.url if selected else '/' }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="NXV">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_desc|truncate(200) }}">
+  <meta property="og:url" content="{{ site_url() }}{{ selected.url if selected else '/' }}">
+  <meta property="og:image" content="{{ site_url() }}{{ selected.image_url if selected and selected.image_url else url_for('static', filename='img/og.png') }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/icon-512.png') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=3">
+  <script src="{{ url_for('static', filename='js/site.js') }}?v=3" defer></script>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  {% if s.announcement %}
+  <div class="announce"><span class="announce-dot"></span>{{ s.announcement }}</div>
+  {% endif %}
+
+  <header class="topbar" id="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="NXV — início">
+        <span class="brand-mark">N</span>
+        <span>NXV <small>UNIVERSE ARCHIVE</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Seções">
+        <a href="#universo">Universo</a>
+        <a href="#personagens">Personagens</a>
+        <a href="#lore">Lore</a>
+        <a href="#mapa">Mapa</a>
+        <a href="#sistemas">Sistemas</a>
+        <a href="#projeto">Projeto</a>
+        <a href="#anuncie">Anuncie</a>
+        <a class="nav-cta mobile-only" href="#apoie">Apoiar via Pix ✦</a>
+      </nav>
+      <a class="nav-cta desktop-only" href="#apoie">Apoiar via Pix <span>✦</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <div class="eyebrow reveal">Arquivo central // universo em expansão</div>
+          <h1 class="reveal"><span class="pre">O UNIVERSO DE</span><span class="gradient-text big glitch" data-text="NXV">NXV</span></h1>
+          <p class="hero-copy reveal">Um battle royale mobile em um mundo de conflitos, tecnologia avançada, armas Revanko e uma energia violeta desconhecida. Explore os personagens, os lugares e os sistemas que formam o universo de <b>Klep 22b</b>.</p>
+          <div class="hero-actions reveal">
+            <a class="btn primary" href="#personagens">Conhecer personagens <span>↗</span></a>
+            <a class="btn ghost" href="#lore">Descobrir a história <span>⌁</span></a>
+          </div>
+          <div class="hero-meta reveal">
+            <div class="meta-item"><strong data-count="50">50</strong><span>jogadores por partida — meta</span></div>
+            <div class="meta-item"><strong>5 × 5 km</strong><span>escala futura do mapa</span></div>
+            <div class="meta-item"><strong data-count="{{ characters|length }}">{{ characters|length }}</strong><span>personagens no arquivo</span></div>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-hidden="true">
+          <div class="orbit one"><i></i></div><div class="orbit two"><i></i></div><div class="orbit three"></div>
+          <div class="core"><div class="core-symbol">✦</div></div>
+          <div class="floating-tag tag-a"><b>ENERGIA DETECTADA</b>Radiação violeta</div>
+          <div class="floating-tag tag-b"><b>LOCALIZAÇÃO</b>Klep 22b · Setor desconhecido</div>
+          <div class="floating-tag tag-c"><b>ARQUIVO</b>Revanko × Nexus</div>
+        </div>
+      </div>
+      <a class="scroll-note" href="#universo">Role para acessar o arquivo <span>↓</span></a>
+    </section>
+
+    <!-- UNIVERSO -->
+    <section class="section" id="universo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">01 // identidade do universo</div>
+          <h2>Duas forças. <span class="gradient-text">Um mundo em ruptura.</span></h2>
+          <p>A identidade do universo combina o avanço tecnológico da Nexus Black com a força industrial e bélica da Revanko. A rivalidade entre essas duas frentes é a base do cenário.</p>
+        </div>
+        <div class="split-grid">
+          <article class="glass faction tilt reveal">
+            <div class="sigil">◈</div><div class="micro-label">Tecnologia avançada</div>
+            <h3>Nexus Black</h3>
+            <p>Pesquisa, experimentação e tecnologia de ponta. Os cientistas da Nexus Black estão ligados aos acontecimentos que desencadeiam a crise em Klep 22b.</p>
+          </article>
+          <article class="glass faction nexus tilt reveal">
+            <div class="sigil">⚙</div><div class="micro-label">Armas e indústria</div>
+            <h3>Revanko</h3>
+            <p>Uma presença ligada ao poder industrial e ao armamento do universo. A Fazenda Revanko e outros locais do mapa carregam essa identidade no cenário.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAGENS -->
+    <section class="section" id="personagens">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">02 // arquivo de personagens</div>
+          <h2>Escolha seu <span class="gradient-text">personagem.</span></h2>
+          <p>Toque em um retrato para abrir o perfil completo — no computador, use as setas do teclado; no celular, deslize o perfil para o lado. Compartilhe o link do seu favorito!</p>
+        </div>
+        <div class="character-layout">
+          <div class="glass character-selector reveal">
+            <div class="selector-top"><h3>Elenco</h3><span>{{ '%02d'|format(characters|length) }} arquivos</span></div>
+            <div class="avatar-grid" id="avatarGrid" role="tablist" aria-label="Personagens">
+              {% for c in characters %}
+              <a class="avatar-button{% if c.slug == current.slug %} active{% endif %}" href="{{ c.url }}" data-character="{{ c.slug }}" role="tab" aria-selected="{{ 'true' if c.slug == current.slug else 'false' }}" style="--accent: {{ c.accent or '#a46bff' }}">
+                <span class="avatar-face">{% if c.image_url %}<img src="{{ c.image_url }}" alt="" loading="lazy">{% else %}{{ c.emoji }}{% endif %}</span>
+                <strong>{{ c.name }}</strong><small>{{ c.tag }}</small>
+                {% if c.sponsor %}<em class="sponsor-dot" title="Personagem patrocinado">★</em>{% endif %}
+              </a>
+              {% endfor %}
+            </div>
+            <p class="dev-note">Dica: cada personagem tem uma página própria para compartilhar nas redes.</p>
+          </div>
+
+          <article class="glass character-profile reveal" id="profile" aria-live="polite" style="--accent: {{ current.accent or '#a46bff' }}">
+            <div class="profile-glow"></div>
+            <div class="profile-top">
+              <div class="profile-portrait" id="profilePortrait">{% if current.image_url %}<img src="{{ current.image_url }}" alt="{{ current.name }}">{% else %}{{ current.emoji }}{% endif %}</div>
+              <div>
+                <div class="micro-label" id="profileRole">{{ current.role }}</div>
+                <h3 id="profileName">{{ current.name }}</h3>
+                <div class="profile-sub" id="profileSpecies">{{ current.species }}</div>
+              </div>
+              <button class="icon-btn share-btn" id="shareBtn" type="button" title="Compartilhar personagem" aria-label="Compartilhar personagem">⤴</button>
+            </div>
+            <p class="profile-bio" id="profileBio">{{ current.bio }}</p>
+            <div class="stats" id="profileStats">
+              {% for label, val in current.stat_list %}
+              <div class="stat"><span>{{ label }}</span><div class="bar"><i style="--v: {{ val }}%"></i></div><b>{{ val }}</b></div>
+              {% endfor %}
+            </div>
+            <div class="profile-data">
+              <div class="data-box"><label>Habilidade / poder</label><strong id="profileSkill">{{ current.skill }}</strong></div>
+              <div class="data-box"><label>História no universo</label><strong id="profileStory">{{ current.story }}</strong></div>
+            </div>
+            <div class="profile-note" id="profileNote">{{ current.note }}</div>
+            <div id="profileSponsor">
+              {% if current.sponsor %}
+              <a class="sponsor-card" href="{{ current.sponsor.href }}" target="_blank" rel="sponsored noopener">
+                {% if current.sponsor.image %}<img src="{{ current.sponsor.image }}" alt="">{% endif %}
+                <span><small>Patrocinado por</small><b>{{ current.sponsor.advertiser or current.sponsor.title }}</b>{% if current.sponsor.description %}<em>{{ current.sponsor.description }}</em>{% endif %}</span>
+                <i>{{ current.sponsor.cta }} ↗</i>
+              </a>
+              {% else %}
+              <a class="sponsor-card empty" href="#anuncie" data-sponsor-cta>
+                <span><small>Espaço disponível</small><b>Patrocine {{ current.name }}</b><em>Sua marca no perfil deste personagem.</em></span>
+                <i>Quero anunciar ↗</i>
+              </a>
+              {% endif %}
+            </div>
+            <div class="profile-nav">
+              <button class="icon-btn" id="prevChar" type="button" aria-label="Personagem anterior">←</button>
+              <span id="profileIndex"></span>
+              <button class="icon-btn" id="nextChar" type="button" aria-label="Próximo personagem">→</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {% if banners %}
+    <div class="wrap ad-slot reveal">
+      {% set b = banners[0] %}
+      <a class="banner-ad" href="{{ b.href }}" target="_blank" rel="sponsored noopener">
+        <span class="ad-label">Publicidade</span>
+        <img src="{{ b.image }}" alt="{{ b.title }}" loading="lazy">
+        <span class="banner-cta">{{ b.cta }} ↗</span>
+      </a>
+    </div>
+    {% endif %}
+
+    <!-- LORE -->
+    <section class="section" id="lore">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">03 // história e origem</div>
+          <h2>O começo de <span class="gradient-text">Ruptura Zero.</span></h2>
+          <p>A trama nasce de uma experiência científica que sai do controle. Esta é a base narrativa já registrada do universo.</p>
+        </div>
+        <div class="glass lore-band reveal">
+          <div class="planet-card"><div class="planet"></div><div class="planet-ring"></div><div class="planet-caption">Planeta // Klep 22b</div></div>
+          <div class="lore-copy">
+            <div class="micro-label">Registro planetário // 22b</div>
+            <h3>Klep 22b</h3>
+            <p>O cenário principal do universo. A narrativa envolve quatro cientistas ligados à Nexus Black, um surto, um míssil, um portal e a presença de Echo. A radiação é representada pela cor roxa e por partículas violetas — não é apenas decoração: ela representa a radiação do mundo.</p>
+            <div class="lore-points"><span class="pill">Nexus Black</span><span class="pill">Quatro cientistas</span><span class="pill">Surto</span><span class="pill">Míssil</span><span class="pill">Portal</span><span class="pill">Echo</span><span class="pill">Radiação violeta</span></div>
+          </div>
+        </div>
+        <ol class="timeline">
+          <li class="time-card reveal"><div class="num">ETAPA 01</div><h4>Pesquisa</h4><p>Quatro cientistas conduzem experimentos sigilosos para a Nexus Black.</p></li>
+          <li class="time-card reveal"><div class="num">ETAPA 02</div><h4>O surto</h4><p>Um acontecimento crítico dá início à ruptura no planeta.</p></li>
+          <li class="time-card reveal"><div class="num">ETAPA 03</div><h4>Míssil e portal</h4><p>Dois elementos que mudam para sempre o destino de Klep 22b.</p></li>
+          <li class="time-card reveal"><div class="num">ETAPA 04</div><h4>Echo</h4><p>Um humano surge no centro dos acontecimentos.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="section" id="mapa">
+      <div class="wrap">
+        <div class="map-intro">
+          <div class="section-head reveal"><div class="eyebrow">04 // mundo e exploração</div><h2>O mapa de <span class="gradient-text">Klep 22b.</span></h2><p>Toque nos pontos do mapa para conhecer cada local. Um território que começa compacto e cresce conforme a evolução do projeto.</p></div>
+          <div class="map-scale reveal"><strong>500 × 500 m</strong><span>escala inicial</span><strong>5 × 5 km</strong><span>meta de expansão</span></div>
+        </div>
+        <div class="glass map-console reveal">
+          <div class="map-visual" id="mapVisual">
+            <div class="map-gridline"></div><div class="map-land"></div><div class="map-river"></div><div class="map-sweep"></div>
+            {% set pois = [
+              ('porto','⚓','Porto Ferrugem','Área portuária e ponto de exploração.',73,53,''),
+              ('farol','🗼','Farol da Ira','Marco costeiro do mapa.',61,22,''),
+              ('bosque','🌲','Bosque Sussurro','Região que abriga a Caverna do Corvo.',14,46,''),
+              ('caverna','🕳','Caverna do Corvo','Localizada no Bosque Sussurro.',19,55,'purple'),
+              ('vila','🏘','Vila de Laika','Ponto nomeado em referência à personagem.',55,77,''),
+              ('moinho','🌾','Moinho & Silo','Estrutura agroindustrial do cenário.',36,24,''),
+              ('pedreira','⛏','Pedreira Velha','Área de extração e exploração.',27,66,'purple'),
+              ('fazenda','🚜','Fazenda Revanko','Local ligado à identidade Revanko.',24,27,'purple'),
+              ('mirante','🔭','Mirante','Ponto elevado de observação.',86,34,''),
+              ('ponte','🌉','Ponte Quebrada','Marco de travessia e orientação.',50,57,''),
+              ('covil','🐻','Covil do Baruk','Local definido na região montanhosa.',79,80,'purple'),
+              ('praia','🏖','Praia do Coelho','Faixa de areia no litoral.',88,62,''),
+              ('torre','📡','Torre de Rádio','Estrutura de comunicação.',70,36,''),
+              ('posto','⛽','Posto de Gasolina','Ponto de referência no território.',38,84,''),
+              ('fabrica','🏭','Fábrica 77','Complexo industrial do cenário.',43,42,'purple'),
+            ] %}
+            {% for id, icon, name, desc, x, y, cls in pois %}
+            <button class="map-marker {{ cls }}" type="button" style="left:{{ x }}%;top:{{ y }}%" data-poi="{{ id }}" aria-label="{{ name }}"><i class="map-dot"></i><span>{{ name }}</span></button>
+            {% endfor %}
+            <div class="map-tip" id="mapTip" hidden></div>
+          </div>
+          <div class="map-legend"><span><i class="legend-dot"></i>Ponto de interesse</span><span><i class="legend-dot purple"></i>Zona de radiação / Revanko</span><span>Mapa ilustrativo · NXV // KLEP 22B</span></div>
+        </div>
+        <div class="poi-grid">
+          {% for id, icon, name, desc, x, y, cls in pois %}
+          <button class="poi reveal" type="button" data-poi="{{ id }}" data-icon="{{ icon }}" data-name="{{ name }}" data-desc="{{ desc }}"><b>{{ icon }} {{ name }}</b><span>{{ desc }}</span></button>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- SISTEMAS -->
+    <section class="section" id="sistemas">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">05 // mecânicas e experiência</div>
+          <h2>O jogo por <span class="gradient-text">dentro.</span></h2>
+          <p>Um battle royale mobile com foco em combate, leitura rápida do cenário, mobilidade e sistemas próprios.</p>
+        </div>
+        <div class="systems-grid">
+          <article class="glass system-card tilt reveal">
+            <div class="system-icon">🎮</div><h3>Combate mobile</h3>
+            <p>Movimentação ágil com controles acessíveis no celular, combinada a uma proposta visual e de armamento mais tática e realista.</p>
+          </article>
+          <article class="glass system-card tilt reveal">
+            <div class="system-icon">🗺</div><h3>Mapa expansível</h3>
+            <p>Começar com um território menor, testar fluxo e desempenho e ampliar gradualmente — sem depender de cenários gigantes e pesados.</p>
+          </article>
+          <article class="glass system-card featured reveal">
+            <div>
+              <div class="system-icon">✧</div><div class="micro-label">Sistema especial // construção temporária</div><h3>AI Builder — crie esconderijos.</h3>
+              <p>Em momentos de exposição, o jogador poderá pedir objetos por texto para criar cobertura temporária. Criatividade sem transformar o objeto em máquina funcional nem substituir as construções do mapa.</p>
+              <div class="spec-line"><span>Função dos objetos</span><b>Esconderijo / cobertura</b></div>
+              <div class="spec-line"><span>Duração</span><b>Desaparece por timer</b></div>
+              <div class="spec-line"><span>Controle</span><b>Permissão de acesso</b></div>
+              <div class="spec-line"><span>Mapa original</span><b>Preservado</b></div>
+            </div>
+            <div class="prompt-stack">
+              <div class="builder" id="builder">
+                <div class="builder-screen" id="builderScreen"><span class="builder-obj" id="builderObj">🌳</span><small id="builderLabel">Árvore bem gorda · 30s</small></div>
+                <div class="builder-input"><span id="builderText"></span><i class="caret"></i></div>
+              </div>
+              <div class="prompt" data-obj="🌳" data-label="Árvore bem gorda · 30s">Cria uma árvore bem gorda.</div>
+              <div class="prompt" data-obj="🧱" data-label="Parede de cobertura · 30s">Cria uma parede para eu me esconder.</div>
+              <div class="prompt" data-obj="🪨" data-label="Rocha gigante · 30s">Cria uma rocha gigante aqui.</div>
+              <p class="tiny">Simulação conceitual. Os objetos servem para esconderijo: não dirigem, não atiram e não funcionam como veículos.</p>
+            </div>
+          </article>
+          <article class="glass system-card tilt reveal">
+            <div class="system-icon">☢</div><h3>Radiação violeta</h3>
+            <p>A cor roxa representa radiação no universo. Partículas violetas e efeitos roxo-escuros comunicam a presença dessa energia no ambiente e em habilidades.</p>
+          </article>
+          <article class="glass system-card tilt reveal">
+            <div class="system-icon">⌁</div><h3>Pulseira Nexus</h3>
+            <p>Dispositivo portátil ligado à Nexus, com a ideia de deslocamento rápido para fora da zona de gás. Mecânica experimental.</p>
+            <div style="margin-top:13px"><span class="tag-status">Em estudo</span></div>
+          </article>
+          <article class="glass system-card wide reveal">
+            <div class="system-icon">⚑</div><h3>Reconhecimento e alertas</h3>
+            <p>Sistema de alertas, frases e tags para destacar desempenho. Cores próprias para posições de destaque e uma tag semanal.</p>
+            <div class="rank-grid">
+              <div class="rank top3"><strong>TOP 3</strong><span>Azul</span></div>
+              <div class="rank top2"><strong>TOP 2</strong><span>Laranja</span></div>
+              <div class="rank top1"><strong>TOP 1</strong><span>Roxo</span></div>
+              <div class="rank week"><strong>SEMANAL</strong><span>Roxo</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {% if banners|length > 1 %}
+    <div class="wrap ad-slot reveal">
+      {% set b = banners[1] %}
+      <a class="banner-ad" href="{{ b.href }}" target="_blank" rel="sponsored noopener">
+        <span class="ad-label">Publicidade</span>
+        <img src="{{ b.image }}" alt="{{ b.title }}" loading="lazy">
+        <span class="banner-cta">{{ b.cta }} ↗</span>
+      </a>
+    </div>
+    {% endif %}
+
+    <!-- PROJETO -->
+    <section class="section" id="projeto">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">06 // personalização e modelo de negócio</div>
+          <h2>Identidade sem <span class="gradient-text">pay-to-win.</span></h2>
+          <p>A personalização valoriza a expressão do jogador e a criação da comunidade, sem vender vantagem competitiva.</p>
+        </div>
+        <div class="economy-grid">
+          <article class="glass economy-card reveal">
+            <div class="micro-label">Oficina de criação</div><h3>Workshop de skins</h3>
+            <p>Uma oficina para criar e personalizar visuais. Experimente a paleta gratuita prevista no conceito inicial:</p>
+            <div class="creator-preview">
+              <div class="skin-preview" id="skinPreview"><span>🐆</span></div>
+              <div>
+                <div class="micro-label">Paleta gratuita · toque para testar</div>
+                <div class="swatches" id="swatches">
+                  {% for col in ['#17172e','#6843c8','#2d83cd','#e3e9ff','#39b9a5','#da557a','#ed9c42','#8cac4a','#a4a4b8','#d7c4a1'] %}
+                  <button class="swatch{% if loop.index == 2 %} active{% endif %}" type="button" style="background:{{ col }}" data-color="{{ col }}" aria-label="Cor {{ col }}"></button>
+                  {% endfor %}
+                </div>
+                <small>10 cores gratuitas previstas · paleta ilustrativa</small>
+              </div>
+            </div>
+          </article>
+          <article class="glass economy-card reveal">
+            <div class="micro-label">Monetização planejada</div><h3>Cosméticos, não poder.</h3>
+            <div class="economy-list">
+              <div class="economy-item"><span class="check">✓</span><div><b>Skins e aparências</b><span>Personalização visual de personagens e equipamentos.</span></div></div>
+              <div class="economy-item"><span class="check">✓</span><div><b>Efeitos especiais</b><span>Efeitos visuais como opção cosmética.</span></div></div>
+              <div class="economy-item"><span class="check">✓</span><div><b>Marketplace de criadores</b><span>Jogadores criam e compartilham visuais.</span></div></div>
+              <div class="economy-item"><span class="check">✓</span><div><b>Sem vantagem paga</b><span>Nenhuma compra concede mais dano, defesa ou poder competitivo.</span></div></div>
+            </div>
+          </article>
+        </div>
+        <div class="principles">
+          <article class="glass principle reveal"><div class="big">📱</div><h3>Mobile em primeiro lugar</h3><p>Interface, controles, leitura do mapa e desempenho pensados primeiro para celular.</p></article>
+          <article class="glass principle reveal"><div class="big">⚡</div><h3>Otimização real</h3><p>Nada de terrenos gigantes e arquivos pesados. Construir e testar em etapas.</p></article>
+          <article class="glass principle reveal"><div class="big">🧩</div><h3>Expansão modular</h3><p>Protótipo compacto primeiro, depois ampliar o mundo de forma controlada.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APOIE / PIX -->
+    <section class="section" id="apoie">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">07 // apoio ao desenvolvimento</div>
+          <h2>Ajude a construir o <span class="gradient-text">NXV.</span></h2>
+          <p>Se você acredita no projeto, contribua via Pix — leva 10 segundos. Toda ajuda vai para protótipos, ferramentas, arte e servidores. Doação não dá vantagem dentro do jogo.</p>
+        </div>
+        <div class="pix-layout">
+          <article class="glass pix-card reveal" id="pixCard">
+            {% if pix_enabled %}
+            <div class="pix-head"><span class="pix-logo">❖</span><div><h3>Doar via Pix</h3><small>Para <b>{{ s.pix_name }}</b></small></div></div>
+            <label class="field-label">Escolha um valor</label>
+            <div class="amounts" id="amounts">
+              {% for a in pix_amounts %}<button type="button" class="chip{% if loop.index == 2 %} active{% endif %}" data-amount="{{ a }}">R$ {{ a }}</button>{% endfor %}
+              <button type="button" class="chip" data-amount="">Livre</button>
+            </div>
+            <div class="custom-amount" id="customAmountWrap" hidden>
+              <span>R$</span><input id="customAmount" inputmode="decimal" placeholder="0,00" maxlength="9" aria-label="Valor personalizado">
+            </div>
+            <button class="btn primary full" id="pixGenerate" type="button">Gerar QR Code Pix ✦</button>
+            <div class="pix-result" id="pixResult" hidden>
+              <div class="qr-box"><div id="pixQr"></div><div class="qr-amount" id="pixAmount"></div></div>
+              <div class="pix-steps">
+                <ol>
+                  <li>Abra o app do seu banco e escolha <b>Pix → Ler QR Code</b>, ou</li>
+                  <li>Copie o código abaixo e use <b>Pix Copia e Cola</b>.</li>
+                </ol>
+                <textarea id="pixPayload" readonly rows="3" aria-label="Código Pix copia e cola"></textarea>
+                <button class="btn primary full" id="pixCopy" type="button">Copiar código Pix</button>
+                <button class="btn ghost full small" id="pixCopyKey" type="button">Copiar só a chave</button>
+              </div>
+            </div>
+            {% else %}
+            <div class="pix-head"><span class="pix-logo">❖</span><div><h3>Doações via Pix</h3><small>Em breve</small></div></div>
+            <p class="muted">As doações via Pix serão abertas em breve. Volte logo!</p>
+            {% endif %}
+          </article>
+          <div class="pix-side">
+            <article class="glass faction reveal">
+              <div class="sigil">◉</div><h3>Transparência</h3>
+              <p>As contribuições são voluntárias. Não há promessa de retorno financeiro, participação societária ou recompensa competitiva em troca de doações.</p>
+            </article>
+            <article class="glass counter-card reveal">
+              <div><strong id="visitCount" data-count="{{ visits }}">{{ '{:,}'.format(visits).replace(',', '.') }}</strong><span>visitas ao arquivo</span></div>
+              <div><strong>100%</strong><span>projeto independente</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANUNCIE -->
+    <section class="section" id="anuncie">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">08 // espaço comercial</div>
+          <h2>Sua marca no <span class="gradient-text">universo NXV.</span></h2>
+          <p>Empresas, criadores e projetos podem anunciar no site: banner em destaque, logo de parceiro ou patrocínio de um personagem — seu anúncio aparece no perfil dele, clicável, levando direto para o seu link.</p>
+        </div>
+        <div class="split-grid">
+          <article class="glass faction reveal">
+            <div class="sigil">▣</div><h3>Formatos de anúncio</h3>
+            <div class="ad-formats">
+              <div class="ad-format"><b>★ Patrocínio de personagem</b><span>Seu logo e link no perfil do personagem escolhido, com página própria para compartilhar.</span></div>
+              <div class="ad-format"><b>▭ Banner em destaque</b><span>Banner clicável entre as seções principais do site.</span></div>
+              <div class="ad-format"><b>◎ Logo de parceiro</b><span>Sua marca na faixa de parceiros do NXV.</span></div>
+            </div>
+            {% if ad_prices %}
+            <div class="price-list">{% for p in ad_prices %}<div>{{ p }}</div>{% endfor %}</div>
+            {% endif %}
+            <p class="dev-note">Todo anúncio passa por análise antes de ser publicado. O anunciante fornece material próprio e autorizado.{% if s.contact_email %} Contato comercial: <a href="mailto:{{ s.contact_email }}">{{ s.contact_email }}</a>{% endif %}</p>
+          </article>
+          <article class="glass faction reveal">
+            <div class="sigil">✉</div><h3>Solicitar anúncio</h3>
+            <form id="adForm" class="ad-form" novalidate>
+              <div class="hp" aria-hidden="true"><label>Site <input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <label for="adName">Nome / empresa *</label><input id="adName" name="name" required minlength="2" maxlength="90" placeholder="Nome da sua marca" autocomplete="organization">
+              <label for="adContact">E-mail, WhatsApp ou @ *</label><input id="adContact" name="contact" required minlength="5" maxlength="120" placeholder="Como podemos falar com você?">
+              <label for="adType">Tipo de anúncio</label>
+              <select id="adType" name="type">{% for t in ad_types %}<option{% if t == 'Patrocínio de personagem' %} data-char{% endif %}>{{ t }}</option>{% endfor %}</select>
+              <div id="adCharWrap" hidden>
+                <label for="adChar">Personagem</label>
+                <select id="adChar" name="character">{% for c in characters %}<option value="{{ c.slug }}">{{ c.emoji }} {{ c.name }}</option>{% endfor %}</select>
+              </div>
+              <label for="adLink">Link do anúncio</label><input id="adLink" name="link" maxlength="300" placeholder="https://sua-loja.com.br" inputmode="url">
+              <label for="adMessage">Conte um pouco sobre a divulgação</label><textarea id="adMessage" name="message" rows="3" maxlength="1500" placeholder="Produto, período desejado e outras informações"></textarea>
+              <button class="btn primary" type="submit" id="adSubmit">Enviar solicitação ↗</button>
+              <p id="adStatus" class="form-status" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {% if partners %}
+    <section class="partners reveal" aria-label="Parceiros">
+      <div class="wrap">
+        <div class="eyebrow center">Parceiros do universo NXV</div>
+        <div class="partner-row">
+          {% for p in partners %}
+          <a class="partner" href="{{ p.href }}" target="_blank" rel="sponsored noopener" title="{{ p.title }}"><img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy"></a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-mark">NXV // UNIVERSO REVANKO &amp; NEXUS BLACK</div>
+        <p>Arquivo oficial do projeto. Conteúdo sujeito a evolução durante o desenvolvimento.<br>© {{ year }} NXV. Todos os direitos reservados.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#apoie">Apoiar</a><a href="#anuncie">Anunciar</a>
+        {% if s.contact_email %}<a href="mailto:{{ s.contact_email }}">Contato</a>{% endif %}
+        <a class="back-top" href="#inicio">Topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="application/json" id="charData">{{ chars_json|safe }}</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Entrar{% endblock %}
+{% block body %}
+<div class="login card">
+  <div class="brand big"><span class="mark">N</span> NXV <small>ADMIN</small></div>
+  <h1>Painel do site</h1>
+  {% if not configured %}
+  <div class="flash error">O painel está desativado. Defina a variável de ambiente <code>NXV_ADMIN_PASSWORD</code> no servidor (veja o LEIA-ME).</div>
+  {% endif %}
+  {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label>Senha<input type="password" name="password" autofocus required autocomplete="current-password"></label>
+    <button class="btn primary">Entrar</button>
+  </form>
+  <a class="muted small" href="{{ url_for('home') }}">← Voltar ao site</a>
+</div>
+{% endblock %}

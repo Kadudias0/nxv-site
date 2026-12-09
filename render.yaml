@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nxv-site
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --bind 0.0.0.0:$PORT --access-logfile -
+    healthCheckPath: /healthz
+    envVars:
+      - key: NXV_DATA_DIR
+        value: /var/data
+      - key: NXV_SECRET_KEY
+        generateValue: true
+      - key: NXV_ADMIN_PASSWORD
+        sync: false
+      - key: NXV_SITE_URL
+        sync: false
+    disk:
+      name: nxv-data
+      mountPath: /var/data
+      sizeGB: 1

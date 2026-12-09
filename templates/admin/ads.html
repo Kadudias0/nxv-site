@@ -1,0 +1,23 @@
+{% extends 'admin/layout.html' %}
+{% block title %}Anúncios{% endblock %}
+{% block body %}
+<div class="title-row"><h1>Anúncios</h1><a class="btn primary" href="{{ url_for('admin_ad_form') }}">+ Novo anúncio</a></div>
+<p class="muted">Anúncios ativos aparecem no site automaticamente. Cada clique passa por um link rastreado e é contado aqui.</p>
+{% if rows %}
+<div class="card"><table class="ads-table"><thead><tr><th></th><th>Anúncio</th><th>Posição</th><th>Período</th><th>Exibições</th><th>Cliques</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in rows %}
+<tr>
+  <td>{% if a.image %}<img class="thumb" src="{{ url_for('uploads', name=a.image) }}" alt="">{% endif %}</td>
+  <td><b>{{ a.title }}</b><br><small class="muted">{{ (a.advertiser ~ ' · ') if a.advertiser }}{{ a.link|truncate(40) }}</small></td>
+  <td>{{ PLACEMENTS[a.placement] }}{% if a.character_slug %}<br><small class="muted">{{ names.get(a.character_slug, a.character_slug) }}</small>{% endif %}</td>
+  <td><small>{{ a.starts_on|br_date if a.starts_on else 'desde já' }} → {{ a.ends_on|br_date if a.ends_on else 'sem fim' }}</small></td>
+  <td>{{ a.impressions }}</td><td><b>{{ a.clicks }}</b></td>
+  <td>{% if a.id in live %}<span class="badge fechado">No ar</span>{% elif not a.active %}<span class="badge recusado">Pausado</span>{% else %}<span class="badge contato">Fora do período</span>{% endif %}</td>
+  <td><a class="btn small" href="{{ url_for('admin_ad_form', ad_id=a.id) }}">Editar</a></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="card empty-state"><div class="big">📣</div><h2>Nenhum anúncio ainda</h2><p class="muted">Crie um banner, um logo de parceiro ou um patrocínio de personagem.</p><a class="btn primary" href="{{ url_for('admin_ad_form') }}">Criar primeiro anúncio</a></div>
+{% endif %}
+{% endblock %}
