@@ -15,7 +15,9 @@
 
   const W = 1920, H = 1080;
   // buracos (onde ficam o jogo e a câmera) — nada é desenhado por cima deles
-  const HOLES = [[339, 137, 1455, 806], [29, 709, 437, 240]];
+  // nas telas cheias (começando/pausa/encerrando) a fumaça também passa por dentro do quadro
+  const TELA = document.body.dataset.modo === 'tela';
+  const HOLES = TELA ? [] : [[339, 137, 1455, 806], [29, 709, 437, 240]];
   const FUMACA = num('fumaca', 1), FAISCAS = num('faiscas', 1);
   const RAIOS = q.get('raios') !== '0', BRILHO = q.get('brilho') !== '0';
   const FPS = Math.min(60, Math.max(15, num('fps', 60)));
@@ -62,6 +64,7 @@
     [1795, 150, 1920, 1080, 2],
     [700, 0, 1700, 150, 1.2],
   ];
+  if (TELA) ZONAS.push([340, 700, 1800, 1000, 4], [340, 140, 1800, 700, 1.5]);
   const pesoTotal = ZONAS.reduce((s, z) => s + z[4], 0);
   function zona() { let r = Math.random() * pesoTotal; for (const z of ZONAS) { if ((r -= z[4]) <= 0) return z; } return ZONAS[0]; }
 

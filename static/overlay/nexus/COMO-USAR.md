@@ -62,3 +62,31 @@ Use `&` para juntar opções: `nexus.html?fumaca=1.5&fps=30`
 Os campos de baixo hoje mudam pela URL. Para atualizar sozinho a cada novo seguidor ou doação, dá para ligar
 com o StreamElements ou o Streamlabs (eles dão um link de widget "último seguidor" que pode ser colocado
 por cima de cada campo, ou o código pode ser adaptado para ler deles).
+
+---
+
+# Telas cheias: Começando, Pausa e Encerrando
+
+Mesma arte e mesmos efeitos (fumaça, faíscas, relâmpagos, bordas de energia), com o conteúdo dentro do quadro grande.
+O quadro da câmera vira uma caixinha de recados que vão trocando.
+
+| Arquivo | Tela |
+|---|---|
+| `comecando.html` | "Começando em breve" + contagem regressiva (padrão 5 min) |
+| `pausa.html` | "Já volto" (contagem só aparece se você passar `?min=`) |
+| `encerrando.html` | "Valeu por assistir" + créditos rolando (opcional) |
+
+## No OBS
+Crie **uma cena para cada tela**, com só uma fonte: **Navegador** → Arquivo local → o `.html`, **1920 x 1080**.
+Marque **"Atualizar navegador quando a cena se tornar ativa"**: assim a contagem recomeça e as animações de entrada tocam toda vez que você troca para a cena.
+
+## Opções (na URL, igual ao overlay)
+| Opção | Exemplo | O que faz |
+|---|---|---|
+| `min` / `seg` | `comecando.html?min=10` | Tempo da contagem |
+| `fim` | `fim=BORA!` | Texto quando a contagem zera |
+| `titulo`, `frase`, `kicker` | `titulo=Live+especial` | Troca os textos |
+| `recado` (pode repetir) | `recado=Pega+o+lanche&recado=Chama+a+galera` | Recados da caixinha da câmera |
+| `insta` `twitch` `yt` `tiktok` `x` `discord` | `insta=@nxv` | Redes, também giram na caixinha |
+| `agradece` | `encerrando.html?agradece=Kadu,Luna,Pedro` | Créditos rolando com os nomes |
+| `seguidor`, `inscrito`, `doacao`, `fumaca`, `fps`, `raios`, `brilho` | | Iguais aos do overlay |

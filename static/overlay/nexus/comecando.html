@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nexus Souls — Começando em breve</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nexus.css">
+<link rel="stylesheet" href="telas.css">
+</head>
+<body data-modo="tela">
+  <div class="nebulosa"></div>
+
+  <div class="palco">
+    <div class="selo"><b>NXV</b></div>
+    <div class="kicker"><span class="txt">A live vai começar</span></div>
+    <div class="titulo">Começando em breve</div>
+    <div class="frase">Pega o lanche, chama a galera e se prepara</div>
+    <div class="contagem" data-min="5"><small>Começa<br>em</small><div class="t">05:00</div></div>
+    <div class="barra"><div></div></div>
+  </div>
+
+  <div class="recado">
+    <div class="rot">Enquanto isso</div>
+    <div class="msg" data-padrao='["Pega o lanche<br>e se prepara", "Chama a galera<br>pro chat", "Segue o canal<br>e ativa o sininho"]'></div>
+  </div>
+
+  <img id="arte" src="moldura.png" alt="">
+  <div class="stat" id="seguidor" style="left:281px"></div>
+  <div class="stat" id="inscrito" style="left:656px"></div>
+  <div class="stat" id="doacao" style="left:1061px"></div>
+
+  <canvas id="fx" width="960" height="540"></canvas>
+  <canvas id="brilho" width="1920" height="1080"></canvas>
+  <svg id="bordas" viewBox="0 0 1920 1080" width="1920" height="1080">
+    <defs>
+      <linearGradient id="energia" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c9a6ff"/>
+        <stop offset=".5" stop-color="#8a3dff"/>
+        <stop offset="1" stop-color="#e2d4ff"/>
+      </linearGradient>
+      <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="5" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <!-- jogo -->
+    <path id="pJogo" class="pulso" d="M336 703 V134 H1797 V946 H474"/>
+    <path class="corre" d="M336 703 V134 H1797 V946 H474" pathLength="1000"/>
+    <path class="corre atraso" d="M336 703 V134 H1797 V946 H474" pathLength="1000"/>
+    <!-- câmera -->
+    <rect class="pulso" x="26" y="706" width="443" height="246" rx="5"/>
+    <rect class="corre cam" x="26" y="706" width="443" height="246" rx="5" pathLength="1000"/>
+  </svg>
+
+<script src="nexus.js"></script>
+<script src="telas.js"></script>
+</body>
+</html>

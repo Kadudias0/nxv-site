@@ -1,0 +1,126 @@
+/* Telas cheias Nexus Souls: começando / pausa / encerrando */
+body[data-modo="tela"] { background: #05020d; }
+
+/* fundo atrás dos buracos: nebulosa roxa feita da própria arte, desfocada */
+.nebulosa { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #2a0d63 0%, #12052c 45%, #05020d 80%); }
+.nebulosa::before {
+  content: ""; position: absolute; inset: -12%;
+  background: url("moldura.png") center / cover;
+  filter: blur(42px) saturate(1.6) brightness(.75);
+  animation: deriva 26s ease-in-out infinite alternate;
+}
+.nebulosa::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(160,110,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(160,110,255,.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse at 57% 50%, #000 10%, transparent 60%);
+  mask-image: radial-gradient(ellipse at 57% 50%, #000 10%, transparent 60%);
+}
+@keyframes deriva { from { transform: scale(1.05) translate(-2%, 1%) rotate(-2deg); } to { transform: scale(1.18) translate(2%, -2%) rotate(2deg); } }
+
+/* conteúdo dentro do quadro grande (339,137 — 1455x806) */
+.palco {
+  position: absolute; left: 339px; top: 137px; width: 1455px; height: 806px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  color: #f3ecff; font-family: "Exo 2", Inter, system-ui, sans-serif;
+}
+.selo {
+  width: 120px; height: 120px; margin-bottom: 26px; position: relative; display: grid; place-items: center;
+  animation: surge 1s .1s cubic-bezier(.2,.8,.2,1) both;
+}
+.selo::before, .selo::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid transparent; border-top-color: #b78bff; border-right-color: rgba(183,139,255,.35);
+  animation: gira 3.2s linear infinite; filter: drop-shadow(0 0 10px #8a3dff);
+}
+.selo::after { inset: 14px; border-top-color: #6fd0ff; border-left-color: rgba(111,208,255,.35); border-right-color: transparent; animation-duration: 2.2s; animation-direction: reverse; }
+.selo b { font-weight: 900; font-style: italic; font-size: 40px; letter-spacing: -.02em; color: #fff; text-shadow: 0 0 18px #9b5cff, 0 0 40px #7b2dff; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+.kicker {
+  font: 700 22px/1 "Exo 2", Inter, sans-serif; letter-spacing: .5em; text-transform: uppercase; color: #c3a6ff;
+  text-shadow: 0 0 14px rgba(155,92,255,.9); padding-left: .5em;
+  animation: surge .9s .25s cubic-bezier(.2,.8,.2,1) both;
+}
+.kicker .dots i { display: inline-block; width: 9px; height: 9px; margin-left: 6px; border-radius: 50%; background: #c3a6ff; box-shadow: 0 0 10px #9b5cff; animation: pisca 1.2s infinite; }
+.kicker .dots i:nth-child(2) { animation-delay: .2s; }
+.kicker .dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes pisca { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
+
+/* título grande com brilho e "glitch" de vez em quando */
+.titulo {
+  position: relative; margin: 22px 0 4px; white-space: nowrap; padding: .04em .08em .16em;
+  font: italic 900 132px/1 "Exo 2", Inter, sans-serif; letter-spacing: -.01em; text-transform: uppercase;
+  background: linear-gradient(100deg, #ffffff 0%, #d9c6ff 30%, #9b5cff 55%, #ffffff 75%, #c7a8ff 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(138,61,255,.75)) drop-shadow(0 6px 0 rgba(40,10,90,.9));
+  animation: surge 1s .35s cubic-bezier(.2,.8,.2,1) both, varre 5s linear infinite;
+}
+.titulo::before, .titulo::after {
+  content: attr(data-texto); position: absolute; inset: 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: 0; pointer-events: none;
+}
+.titulo::before { background: #6fd0ff; -webkit-background-clip: text; background-clip: text; animation: glitchA 7s infinite; }
+.titulo::after  { background: #ff4fd8; -webkit-background-clip: text; background-clip: text; animation: glitchB 7s infinite; }
+@keyframes varre { from { background-position: 0% 50%; } to { background-position: 220% 50%; } }
+@keyframes glitchA {
+  0%, 90%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  91% { opacity: .85; transform: translate(-7px, 2px); clip-path: inset(10% 0 55% 0); }
+  93% { opacity: .85; transform: translate(6px, -2px); clip-path: inset(60% 0 8% 0); }
+  95% { opacity: .85; transform: translate(-4px, 0); clip-path: inset(35% 0 35% 0); }
+  96% { opacity: 0; }
+}
+@keyframes glitchB {
+  0%, 90%, 100% { opacity: 0; transform: none; }
+  91.5% { opacity: .7; transform: translate(7px, -2px); clip-path: inset(50% 0 20% 0); }
+  94% { opacity: .7; transform: translate(-6px, 2px); clip-path: inset(5% 0 70% 0); }
+  95.5% { opacity: 0; }
+}
+
+.frase {
+  font: 500 30px/1.4 Inter, system-ui, sans-serif; color: #cdbff0; max-width: 1100px;
+  animation: surge .9s .5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* contagem regressiva */
+.contagem {
+  margin-top: 44px; display: flex; align-items: center; gap: 26px; padding: 18px 44px 20px;
+  position: relative; background: rgba(14, 5, 34, .72); border: 2px solid rgba(155, 92, 255, .7);
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  box-shadow: inset 0 0 30px rgba(138, 61, 255, .35);
+  animation: surge .9s .6s cubic-bezier(.2,.8,.2,1) both;
+}
+.contagem small { font: 700 17px/1.5 "Exo 2", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #a98be6; text-align: left; }
+.contagem .t { font: italic 800 92px/1 "Exo 2", sans-serif; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 20px #8a3dff, 0 0 46px rgba(138,61,255,.6); }
+.barra { width: 620px; height: 6px; margin-top: 24px; background: rgba(155, 92, 255, .2); overflow: hidden; transform: skewX(-20deg); animation: surge .9s .7s both; }
+.barra div { height: 100%; width: 0; background: linear-gradient(90deg, #6a1fff, #c49bff, #ffffff); box-shadow: 0 0 14px #a56bff; transition: width 1s linear; }
+
+/* créditos rolando (encerrando) */
+.creditos {
+  margin-top: 40px; width: 760px; height: 150px; overflow: hidden; position: relative;
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  animation: surge .9s .6s both;
+}
+.creditos .rolo { position: absolute; left: 0; right: 0; top: 100%; animation: rola linear infinite; }
+.creditos h4 { font: 700 16px/1 "Exo 2", sans-serif; letter-spacing: .4em; color: #a98be6; text-transform: uppercase; margin: 6px 0 14px; }
+.creditos p { font: italic 700 32px/1.5 "Exo 2", sans-serif; color: #fff; text-shadow: 0 0 14px rgba(138,61,255,.8); }
+@keyframes rola { to { transform: translateY(calc(-100% - 150px)); } }
+
+/* caixinha da câmera vira um painel de recado (29,709 — 437x240) */
+.recado {
+  position: absolute; left: 29px; top: 709px; width: 437px; height: 240px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px;
+  background: radial-gradient(circle at 50% 40%, rgba(110, 40, 230, .45), rgba(10, 3, 26, .92) 70%);
+}
+.recado .rot { font: 700 15px/1 "Exo 2", sans-serif; letter-spacing: .35em; color: #a98be6; text-transform: uppercase; }
+.recado .msg { position: relative; height: 90px; width: 100%; }
+.recado .msg span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px;
+  font: italic 800 30px/1.15 "Exo 2", sans-serif; color: #fff; text-shadow: 0 0 16px #8a3dff;
+  opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.recado .msg span.on { opacity: 1; transform: none; }
+.recado .msg span.off { opacity: 0; transform: translateY(-24px); }
+
+@keyframes surge { from { opacity: 0; transform: translateY(30px) scale(.97); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
