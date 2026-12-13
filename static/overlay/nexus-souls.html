@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nexus Souls — Overlay animado (OBS)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  OVERLAY NEXUS SOULS — para OBS (Fonte "Navegador")
+  Tamanho: 1920 x 1080. O centro é TRANSPARENTE para o jogo.
+  Área do jogo: X = 160, Y = 80, Largura = 1600, Altura = 900.
+
+  Dá para trocar os textos pelo endereço, ex.:
+    nexus-souls.html?seguidor=Fulano&inscrito=Ciclano&doacao=R$%2010%20-%20Beltrano
+  Outras opções: &sub=TEXTO  &raios=0 (desliga raios)  &raios=2 (raios em dobro)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+  :root {
+    --purple: #9b5cff;
+    --purple-hot: #c68bff;
+    --violet: #6a2cff;
+    --ice: #9fdcff;
+    --ice-soft: #d9f1ff;
+    --white: #f5f2ff;
+    --gx: 160px; --gy: 80px; --gw: 1600px; --gh: 900px;
+  }
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; width: 100%; height: 100%; }
+  #stage {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    transform-origin: 0 0; overflow: hidden;
+    font-family: Rajdhani, "Segoe UI", sans-serif; color: var(--white);
+  }
+  #fx { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+  /* ===== MOLDURA DO JOGO ===== */
+  .frame {
+    position: absolute; left: var(--gx); top: var(--gy); width: var(--gw); height: var(--gh);
+    box-sizing: border-box; pointer-events: none;
+  }
+  .frame .edge {
+    position: absolute; inset: -4px; border-radius: 6px;
+    border: 2px solid rgba(190, 225, 255, .75);
+    box-shadow: 0 0 14px rgba(155, 92, 255, .9), 0 0 38px rgba(106, 44, 255, .55);
+    animation: pulse 3.2s ease-in-out infinite;
+  }
+  /* luz girando em volta da borda */
+  .frame .sweep {
+    position: absolute; inset: -7px; border-radius: 8px; padding: 4px;
+    background: conic-gradient(from var(--ang),
+      transparent 0deg, transparent 250deg,
+      rgba(155,92,255,.0) 270deg, var(--purple) 320deg, #fff 352deg, var(--ice) 358deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    filter: drop-shadow(0 0 8px var(--purple)) drop-shadow(0 0 16px var(--purple));
+    animation: spin 6s linear infinite;
+  }
+  .frame .sweep.b { animation-duration: 9s; animation-direction: reverse; opacity: .7; }
+  @keyframes spin { to { --ang: 360deg; } }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 12px rgba(155,92,255,.8), 0 0 32px rgba(106,44,255,.45); border-color: rgba(190,225,255,.7); }
+    50%     { box-shadow: 0 0 22px rgba(198,139,255,1), 0 0 60px rgba(106,44,255,.8); border-color: rgba(235,220,255,.95); }
+  }
+
+  /* cantos ornamentados */
+  .corner { position: absolute; width: 120px; height: 120px; pointer-events: none; }
+  .corner svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 6px var(--purple)) drop-shadow(0 0 14px var(--violet)); }
+  .corner.tl { left: calc(var(--gx) - 22px); top: calc(var(--gy) - 22px); }
+  .corner.tr { left: calc(var(--gx) + var(--gw) - 98px); top: calc(var(--gy) - 22px); transform: scaleX(-1); }
+  .corner.bl { left: calc(var(--gx) - 22px); top: calc(var(--gy) + var(--gh) - 98px); transform: scaleY(-1); }
+  .corner.br { left: calc(var(--gx) + var(--gw) - 98px); top: calc(var(--gy) + var(--gh) - 98px); transform: scale(-1,-1); }
+  .corner .gem { animation: gem 2.4s ease-in-out infinite; transform-origin: 22px 22px; }
+  @keyframes gem { 0%,100% { opacity: .75; } 50% { opacity: 1; filter: brightness(1.6); } }
+
+  /* ===== LOGO NEXUS SOULS ===== */
+  .logo {
+    position: absolute; left: 196px; top: 6px; height: 96px; padding: 0 46px 0 30px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(100deg, rgba(10,8,34,.96), rgba(22,12,52,.94) 70%, rgba(22,12,52,0));
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+    animation: logoIn 1.2s cubic-bezier(.2,.9,.2,1) both;
+  }
+  .logo::before { /* filete brilhante embaixo */
+    content: ""; position: absolute; left: 0; right: 7%; bottom: 0; height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--ice), transparent);
+    box-shadow: 0 0 10px var(--purple);
+  }
+  .logo-title {
+    position: relative; font-family: Cinzel, Georgia, serif; font-weight: 900; font-size: 54px;
+    line-height: 1; letter-spacing: .02em; font-style: italic; transform: skewX(-8deg);
+    background: linear-gradient(180deg, #ffffff 0%, #e4f3ff 38%, #9fbfff 62%, #c9a6ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 6px rgba(155,92,255,.95)) drop-shadow(0 0 18px rgba(106,44,255,.7));
+    animation: glow 2.6s ease-in-out infinite;
+  }
+  .logo-title::after { /* brilho passando nas letras */
+    content: attr(data-text); position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.95) 50%, transparent 60%);
+    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 4.5s ease-in-out infinite;
+  }
+  .logo-sub {
+    font-family: Rajdhani, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .55em;
+    text-transform: uppercase; color: var(--ice-soft); opacity: .85; margin-top: 6px; padding-left: 6px;
+    text-shadow: 0 0 8px rgba(155,92,255,.9);
+  }
+  @keyframes shine { 0% { background-position: 120% 0; } 55%,100% { background-position: -120% 0; } }
+  @keyframes glow { 0%,100% { filter: drop-shadow(0 0 6px rgba(155,92,255,.9)) drop-shadow(0 0 16px rgba(106,44,255,.6)); }
+                    50% { filter: drop-shadow(0 0 10px rgba(198,139,255,1)) drop-shadow(0 0 30px rgba(130,60,255,.95)); } }
+  @keyframes logoIn { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+
+  /* ===== TOPO DIREITO ===== */
+  .live {
+    position: absolute; right: 196px; top: 24px; height: 36px; padding: 0 18px 0 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 18px; letter-spacing: .3em;
+    background: rgba(12,9,36,.85); border: 1px solid rgba(155,92,255,.6);
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    box-shadow: inset 0 0 18px rgba(155,92,255,.35);
+  }
+  .live i { width: 11px; height: 11px; border-radius: 50%; background: #ff3d6b; box-shadow: 0 0 10px #ff3d6b; animation: blink 1.3s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .nxv-mark {
+    position: absolute; right: 360px; top: 22px; font-family: Cinzel, serif; font-weight: 900; font-size: 30px;
+    letter-spacing: .12em; color: rgba(210,225,255,.35); text-shadow: 0 0 12px rgba(155,92,255,.6);
+  }
+  .nxv-mark b { color: rgba(155,92,255,.7); font-weight: 900; letter-spacing: -.05em; margin-right: 8px; }
+
+  /* ===== LATERAIS ===== */
+  .side { position: absolute; top: 140px; bottom: 140px; width: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+  .side.l { left: 0; } .side.r { right: 0; }
+  .rune {
+    width: 18px; height: 18px; transform: rotate(45deg);
+    border: 2px solid var(--ice); background: rgba(155,92,255,.25);
+    box-shadow: 0 0 10px var(--purple), inset 0 0 8px var(--purple);
+    animation: rune 3s ease-in-out infinite;
+  }
+  .rune.big { width: 30px; height: 30px; background: rgba(155,92,255,.45); }
+  .vline { width: 2px; height: 150px; background: linear-gradient(transparent, var(--purple), var(--ice), var(--purple), transparent); box-shadow: 0 0 10px var(--purple); opacity: .8; }
+  @keyframes rune { 0%,100% { opacity: .45; transform: rotate(45deg) scale(.9); } 50% { opacity: 1; transform: rotate(45deg) scale(1.08); box-shadow: 0 0 22px var(--purple-hot), inset 0 0 10px var(--purple-hot); } }
+  .vtext {
+    writing-mode: vertical-rl; font-family: Cinzel, serif; font-weight: 700; font-size: 22px; letter-spacing: .6em;
+    color: rgba(217,241,255,.55); text-shadow: 0 0 10px rgba(155,92,255,.9);
+  }
+  .side.l .vtext { transform: rotate(180deg); }
+
+  /* ===== BARRA DE BAIXO ===== */
+  .bar { position: absolute; left: 196px; right: 196px; top: 994px; height: 72px; display: flex; align-items: center; gap: 22px; }
+  .card {
+    position: relative; height: 62px; width: 340px; display: flex; align-items: center; gap: 14px; padding: 0 22px 0 18px;
+    box-sizing: border-box; overflow: hidden;
+    background: linear-gradient(90deg, var(--purple), var(--ice) 50%, var(--purple));
+    box-shadow: 0 0 18px rgba(155,92,255,.6);
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    animation: cardIn .9s cubic-bezier(.2,.9,.2,1) both;
+  }
+  .card:nth-child(2) { animation-delay: .15s; } .card:nth-child(3) { animation-delay: .3s; }
+  .card::before { /* fundo escuro dentro do contorno */
+    content: ""; position: absolute; inset: 2px; z-index: 0;
+    background: linear-gradient(100deg, rgba(12,9,36,.96), rgba(30,16,70,.92));
+    clip-path: polygon(13px 0, 100% 0, calc(100% - 13px) 100%, 0 100%);
+  }
+  .card > * { position: relative; z-index: 1; }
+  .card::after { /* reflexo passando */
+    content: ""; position: absolute; top: 0; bottom: 0; width: 90px; left: -120px; z-index: 2;
+    background: linear-gradient(100deg, transparent, rgba(198,139,255,.35), transparent);
+    animation: pass 5s ease-in-out infinite;
+  }
+  .card:nth-child(2)::after { animation-delay: 1.2s; } .card:nth-child(3)::after { animation-delay: 2.4s; }
+  @keyframes pass { 0% { left: -120px; } 40%,100% { left: 120%; } }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  .ico {
+    flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+    background: radial-gradient(circle, rgba(155,92,255,.55), rgba(155,92,255,.08) 70%);
+    border: 1.5px solid rgba(198,139,255,.8); box-shadow: 0 0 12px rgba(155,92,255,.8);
+  }
+  .ico svg { width: 20px; height: 20px; fill: var(--ice-soft); filter: drop-shadow(0 0 4px var(--purple-hot)); }
+  .txt { min-width: 0; line-height: 1.05; }
+  .txt small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .28em; color: var(--ice); opacity: .85; }
+  .txt b { display: block; font-size: 24px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 10px rgba(155,92,255,.85); }
+  .socials { margin-left: auto; display: flex; align-items: center; gap: 14px; padding-left: 22px; border-left: 2px solid rgba(155,92,255,.6); height: 46px; }
+  .socials span { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; background: rgba(14,10,40,.85); border: 1px solid rgba(155,92,255,.55); animation: bob 3s ease-in-out infinite; }
+  .socials span:nth-child(2) { animation-delay: .25s; } .socials span:nth-child(3) { animation-delay: .5s; } .socials span:nth-child(4) { animation-delay: .75s; }
+  .socials svg { width: 24px; height: 24px; fill: var(--ice-soft); filter: drop-shadow(0 0 5px var(--purple)); }
+  .handle { font-weight: 700; font-size: 20px; letter-spacing: .12em; color: var(--ice-soft); text-shadow: 0 0 10px var(--purple); margin-left: 4px; }
+  @keyframes bob { 0%,100% { transform: translateY(0); box-shadow: 0 0 6px rgba(155,92,255,.4); } 50% { transform: translateY(-4px); box-shadow: 0 0 16px rgba(155,92,255,.9); } }
+
+  /* flash de raio na tela toda (só fora do jogo — fica embaixo do canvas recortado) */
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx" width="1920" height="1080"></canvas>
+
+  <div class="frame"><div class="sweep"></div><div class="sweep b"></div><div class="edge"></div></div>
+
+  <!-- cantos -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="crn" viewBox="0 0 120 120">
+        <path d="M18 118 V36 L36 18 H118" fill="none" stroke="#d9f1ff" stroke-width="3"/>
+        <path d="M10 90 V30 L30 10 H90" fill="none" stroke="#9b5cff" stroke-width="2" opacity=".9"/>
+        <g class="gem"><path d="M22 6 L38 22 L22 38 L6 22 Z" fill="#2a1260" stroke="#d9f1ff" stroke-width="2"/>
+        <path d="M22 13 L31 22 L22 31 L13 22 Z" fill="#c68bff"/></g>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="corner tl"><svg><use href="#crn"/></svg></div>
+  <div class="corner tr"><svg><use href="#crn"/></svg></div>
+  <div class="corner bl"><svg><use href="#crn"/></svg></div>
+  <div class="corner br"><svg><use href="#crn"/></svg></div>
+
+  <!-- logo -->
+  <div class="logo">
+    <div class="logo-title" data-text="Nexus Souls">Nexus Souls</div>
+    <div class="logo-sub" id="sub">Nexus Underline Souls</div>
+  </div>
+
+  <div class="nxv-mark"><b>///</b>NXV</div>
+  <div class="live"><i></i>AO VIVO</div>
+
+  <!-- laterais -->
+  <div class="side l">
+    <div class="rune"></div><div class="vline"></div><div class="rune big"></div>
+    <div class="vtext">NEXUS</div>
+    <div class="rune big" style="animation-delay:1s"></div><div class="vline"></div><div class="rune" style="animation-delay:.5s"></div>
+  </div>
+  <div class="side r">
+    <div class="rune" style="animation-delay:.7s"></div><div class="vline"></div><div class="rune big" style="animation-delay:1.4s"></div>
+    <div class="vtext">SOULS</div>
+    <div class="rune big" style="animation-delay:.3s"></div><div class="vline"></div><div class="rune" style="animation-delay:1.1s"></div>
+  </div>
+
+  <!-- barra inferior -->
+  <div class="bar">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4 7 4c2.1 0 3.6 1.1 5 3 1.4-1.9 2.9-3 5-3 4 0 6.2 4.2 4.6 7.8C19.5 16.4 12 21 12 21z"/></svg></div>
+      <div class="txt"><small>ÚLTIMO SEGUIDOR</small><b id="seguidor">—</b></div></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.6 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"/></svg></div>
+      <div class="txt"><small>ÚLTIMO INSCRITO</small><b id="inscrito">—</b></div></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2v2.1c2.3.4 4 1.9 4.3 4.2h-2.6c-.3-1.2-1.4-2-3.2-2-1.9 0-2.9.8-2.9 1.9 0 1.2 1.1 1.7 3.4 2.2 3 .7 5.6 1.6 5.6 4.9 0 2.4-1.8 4-4.6 4.4V22h-2v-2.3c-2.7-.4-4.6-2-4.8-4.6h2.6c.2 1.5 1.5 2.4 3.4 2.4 2.1 0 3.1-.9 3.1-2.1 0-1.4-1.2-1.9-3.6-2.4-2.8-.6-5.3-1.5-5.3-4.6 0-2.3 1.8-3.9 4.6-4.3V2z"/></svg></div>
+      <div class="txt"><small>ÚLTIMA DOAÇÃO</small><b id="doacao">—</b></div></div>
+
+    <div class="socials">
+      <span title="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2c-.3-1.2-1.2-2.1-2.4-2.4C18.5 4.3 12 4.3 12 4.3s-6.5 0-8.6.5C2.2 5.1 1.3 6 1 7.2.5 9.3.5 12 .5 12s0 2.7.5 4.8c.3 1.2 1.2 2.1 2.4 2.4 2.1.5 8.6.5 8.6.5s6.5 0 8.6-.5c1.2-.3 2.1-1.2 2.4-2.4.5-2.1.5-4.8.5-4.8s0-2.7-.5-4.8zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg></span>
+      <span title="Twitch"><svg viewBox="0 0 24 24"><path d="M4.3 2 3 5.3V20h5v2.7h2.8L13.5 20h4L23 14.5V2H4.3zm16.8 11.6-3.2 3.2h-5l-2.7 2.7v-2.7H6V3.9h15.1v9.7zM17.5 7h-1.9v5.6h1.9V7zm-5.2 0h-1.9v5.6h1.9V7z"/></svg></span>
+      <span title="Discord"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.4-5.2-.7-9.8-3.4-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></span>
+      <span title="X"><svg viewBox="0 0 24 24"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.6-6 6.6H1.3l7.7-8.8L.9 2.5h6.8l4.7 6 5.4-6zm-1.2 17.1h1.8L6.6 4.3H4.6l12 15.3z"/></svg></span>
+      <div class="handle" id="handle"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- textos pela URL ----------
+  const q = new URLSearchParams(location.search);
+  const set = (id, def) => { const v = q.get(id); document.getElementById(id).textContent = v !== null ? v : def; };
+  set('seguidor', '—'); set('inscrito', '—'); set('doacao', '—'); set('sub', 'Nexus Underline Souls'); set('handle', '');
+  const RAIOS = q.has('raios') ? Math.max(0, parseFloat(q.get('raios')) || 0) : 1;
+
+  // ---------- escala para qualquer tamanho de fonte ----------
+  const stage = document.getElementById('stage');
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+    stage.style.left = ((innerWidth - 1920 * s) / 2) + 'px';
+    stage.style.top = ((innerHeight - 1080 * s) / 2) + 'px';
+  };
+  addEventListener('resize', fit); fit();
+
+  // ---------- canvas ----------
+  const W = 1920, H = 1080, G = { x: 160, y: 80, w: 1600, h: 900 };
+  const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // fundo estático pré-renderizado
+  const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+  (function paintBg() {
+    const b = bg.getContext('2d');
+    let g = b.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0a0b26'); g.addColorStop(.5, '#0b0a22'); g.addColorStop(1, '#120a2c');
+    b.fillStyle = g; b.fillRect(0, 0, W, H);
+    // brilhos laterais roxos/azuis
+    [[0, 300, '#5b2bd6'], [W, 760, '#2b56d6'], [0, 900, '#3a1c9a'], [W, 200, '#6a2cff']].forEach(([x, y, c]) => {
+      const r = b.createRadialGradient(x, y, 0, x, y, 520);
+      r.addColorStop(0, c + '66'); r.addColorStop(1, c + '00'); b.fillStyle = r; b.fillRect(0, 0, W, H);
+    });
+    // lua
+    const mx = 1110, my = 34;
+    let m = b.createRadialGradient(mx, my, 10, mx, my, 220);
+    m.addColorStop(0, 'rgba(210,225,255,.55)'); m.addColorStop(.25, 'rgba(160,140,255,.18)'); m.addColorStop(1, 'rgba(120,90,255,0)');
+    b.fillStyle = m; b.fillRect(0, 0, W, H);
+    b.fillStyle = 'rgba(230,238,255,.85)'; b.beginPath(); b.arc(mx, my, 44, 0, Math.PI * 2); b.fill();
+    b.fillStyle = 'rgba(10,11,38,.9)'; b.beginPath(); b.arc(mx + 18, my - 8, 40, 0, Math.PI * 2); b.fill();
+    // estrelas
+    for (let i = 0; i < 380; i++) {
+      b.fillStyle = `rgba(${200 + rnd(0, 55)},${200 + rnd(0, 55)},255,${rnd(.15, .7)})`;
+      const s = Math.random() < .08 ? 2 : 1; b.fillRect(rnd(0, W), rnd(0, H), s, s);
+    }
+    // silhueta de pinheiros nas laterais
+    b.fillStyle = 'rgba(5,4,16,.85)';
+    const tree = (x, base, h) => { b.beginPath(); b.moveTo(x, base - h); b.lineTo(x + h * .28, base); b.lineTo(x - h * .28, base); b.closePath(); b.fill(); };
+    for (let x = -20; x < 170; x += rnd(18, 30)) tree(x, H, rnd(90, 220));
+    for (let x = W - 170; x < W + 20; x += rnd(18, 30)) tree(x, H, rnd(90, 220));
+    // torres do castelo no topo
+    b.fillStyle = 'rgba(6,5,20,.8)';
+    [[1240, 60, 14], [1270, 78, 18], [1300, 50, 12], [1330, 66, 16], [1360, 40, 10], [1410, 70, 20], [1450, 58, 14]].forEach(([x, h, w]) => {
+      b.fillRect(x - w / 2, 80 - h, w, h); b.beginPath(); b.moveTo(x - w / 2 - 3, 80 - h); b.lineTo(x, 80 - h - w * 1.6); b.lineTo(x + w / 2 + 3, 80 - h); b.fill();
+    });
+    b.fillRect(1220, 66, 260, 14);
+  })();
+
+  // ---------- partículas (neve + faíscas roxas) ----------
+  const parts = [];
+  for (let i = 0; i < 170; i++) parts.push(newPart(true));
+  function newPart(init) {
+    const spark = Math.random() < .3;
+    return { spark, x: rnd(0, W), y: init ? rnd(0, H) : (spark ? H + 10 : -10),
+      vx: rnd(-.3, .3), vy: spark ? rnd(-1.4, -.4) : rnd(.4, 1.3), r: spark ? rnd(1, 2.2) : rnd(1, 3),
+      a: rnd(.3, .9), ph: rnd(0, 6.28) };
+  }
+
+  // ---------- raios ----------
+  const P = 2 * (G.w + G.h); // perímetro
+  function edgePoint(t) { // ponto na borda + normal para fora
+    t = ((t % P) + P) % P;
+    if (t < G.w) return [G.x + t, G.y, 0, -1];
+    t -= G.w; if (t < G.h) return [G.x + G.w, G.y + t, 1, 0];
+    t -= G.h; if (t < G.w) return [G.x + G.w - t, G.y + G.h, 0, 1];
+    t -= G.w; return [G.x, G.y + G.h - t, -1, 0];
+  }
+  function zig(x1, y1, x2, y2, disp, depth, out) { // deslocamento de ponto médio
+    if (depth === 0) { out.push([x2, y2]); return; }
+    const mx = (x1 + x2) / 2 + rnd(-disp, disp), my = (y1 + y2) / 2 + rnd(-disp, disp);
+    zig(x1, y1, mx, my, disp / 2, depth - 1, out); zig(mx, my, x2, y2, disp / 2, depth - 1, out);
+  }
+  const bolts = [];
+  function crawler() { // raio correndo pela borda
+    const len = rnd(140, 460), t0 = rnd(0, P), speed = rnd(-900, 900);
+    bolts.push({ type: 'crawl', t0, len, speed, life: rnd(.35, .9), age: 0, pts: null, k: 0 });
+  }
+  function strike() { // raio saindo da borda para fora
+    const [x, y, nx, ny] = edgePoint(rnd(0, P));
+    let tx, ty;
+    if (ny === -1) { tx = x + rnd(-260, 260); ty = rnd(-20, 30); }
+    else if (ny === 1) { tx = x + rnd(-260, 260); ty = H + 20; }
+    else if (nx === -1) { tx = rnd(-20, 40); ty = y + rnd(-260, 260); }
+    else { tx = W + 20 - rnd(0, 60); ty = y + rnd(-260, 260); }
+    const main = [[x, y]]; zig(x, y, tx, ty, 70, 6, main);
+    const branches = [];
+    for (let i = 0; i < 3; i++) {
+      const p = main[Math.floor(rnd(.2, .8) * main.length)];
+      const br = [p]; zig(p[0], p[1], p[0] + rnd(-160, 160), p[1] + rnd(-160, 160), 40, 5, br); branches.push(br);
+    }
+    bolts.push({ type: 'strike', main, branches, x, y, life: rnd(.22, .45), age: 0 });
+    flash = Math.max(flash, rnd(.25, .5));
+  }
+  let flash = 0;
+
+  function stroke(pts, alpha, scale) {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.strokeStyle = `rgba(120,50,255,${.16 * alpha})`; ctx.lineWidth = 16 * scale; ctx.stroke();
+    ctx.strokeStyle = `rgba(160,90,255,${.38 * alpha})`; ctx.lineWidth = 6 * scale; ctx.stroke();
+    ctx.strokeStyle = `rgba(214,170,255,${.8 * alpha})`; ctx.lineWidth = 2.6 * scale; ctx.stroke();
+    ctx.strokeStyle = `rgba(255,248,255,${.95 * alpha})`; ctx.lineWidth = 1.1 * scale; ctx.stroke();
+  }
+
+  // ---------- loop ----------
+  let last = performance.now(), nextStrike = 1.2, nextCrawl = 0, T = 0;
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(bg, 0, 0);
+
+    // aurora roxa/azul ondulando
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const yb = [40, 540, 1000][i];
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 40) {
+        const y = yb + Math.sin(x * .004 + T * (.4 + i * .15) + i) * 40 + Math.sin(x * .011 - T * .7) * 14;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = i === 1 ? 'rgba(80,140,255,.10)' : 'rgba(150,80,255,.12)';
+      ctx.lineWidth = 70; ctx.stroke();
+    }
+
+    // partículas
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      p.x += p.vx + Math.sin(T * 1.3 + p.ph) * .35; p.y += p.vy;
+      if (p.y > H + 12 || p.y < -12 || p.x < -12 || p.x > W + 12) { parts[i] = newPart(false); continue; }
+      const tw = .6 + .4 * Math.sin(T * 3 + p.ph);
+      ctx.fillStyle = p.spark ? `rgba(190,130,255,${p.a * tw})` : `rgba(220,236,255,${p.a * .8})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+
+    // flash de relâmpago
+    if (flash > 0) {
+      ctx.fillStyle = `rgba(140,70,255,${flash * .35})`; ctx.fillRect(0, 0, W, H);
+      flash = Math.max(0, flash - dt * 2.2);
+    }
+
+    // recorta o buraco do jogo (transparente)
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(G.x, G.y, G.w, G.h);
+
+    // raios (só fora da área do jogo)
+    if (RAIOS > 0) {
+      nextCrawl -= dt * RAIOS; nextStrike -= dt * RAIOS;
+      if (nextCrawl <= 0) { crawler(); nextCrawl = rnd(.06, .25); }
+      if (nextStrike <= 0) { strike(); nextStrike = rnd(.7, 2.2); }
+    }
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(G.x + G.w, G.y, -G.w, G.h); ctx.clip('evenodd');
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = bolts.length - 1; i >= 0; i--) {
+      const b = bolts[i]; b.age += dt;
+      if (b.age >= b.life) { bolts.splice(i, 1); continue; }
+      const k = b.age / b.life, flick = .55 + .45 * Math.random();
+      const alpha = (k < .15 ? k / .15 : 1 - (k - .15) / .85) * flick;
+      if (b.type === 'crawl') {
+        if (!b.pts || Math.random() < .5) { // re-gera para tremular
+          const start = b.t0 + b.speed * b.age, pts = [];
+          for (let s = 0; s <= b.len; s += 10) {
+            const [x, y, nx, ny] = edgePoint(start + s);
+            const off = 6 + Math.random() * 22 * Math.sin(Math.PI * s / b.len);
+            pts.push([x + nx * off + rnd(-3, 3), y + ny * off + rnd(-3, 3)]);
+          }
+          b.pts = pts;
+        }
+        stroke(b.pts, alpha, 1.05);
+      } else {
+        stroke(b.main, alpha, 1.25);
+        b.branches.forEach(br => stroke(br, alpha * .7, .7));
+        const r = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 90);
+        r.addColorStop(0, `rgba(220,180,255,${.7 * alpha})`); r.addColorStop(1, 'rgba(120,50,255,0)');
+        ctx.fillStyle = r; ctx.fillRect(b.x - 90, b.y - 90, 180, 180);
+      }
+    }
+    ctx.restore();
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
