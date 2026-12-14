@@ -1,7 +1,8 @@
-# NXV — Bíblia de Lore de Klep 22b
+# NXV — Bíblia de Lore de Klep 22b (v2)
 
 > Documento de trabalho. Tudo aqui é **proposta**: muda o que quiser.
-> Serve para o RPG de história e, depois, para o Battle Royale (mesmo mundo, mesmos lugares).
+> **v2:** modo história com **um único protagonista (Echo)**. Os cientistas da Terra foram transformados pelo acidente no Nexus e viraram os **bosses**.
+> Os 6 personagens continuam jogáveis no futuro modo Battle Royale.
 
 ---
 
@@ -9,271 +10,311 @@
 
 O jogador descobre isto **aos pedaços**, lendo diários, cartazes, rádios e murais.
 
-1. **Klep 22b já tinha dono.** Muito antes dos humanos, o planeta era habitado por povos-fera (guepardos, ursos, raposas, lobos, pandas, corvos). Eles ergueram a **Cidadela** no centro do continente, em volta de um núcleo de cristal violeta que chamavam de **Vael**, "o coração que lembra".
-2. **A Revanko chegou primeiro.** Era uma empresa de armas e mineração que colonizou o litoral, abriu o Porto Ferrugem e passou a explorar a terra. Na Pedreira Velha, os mineiros acharam cristais violetas que **armazenam energia de forma absurda**: o Vael.
-3. **A Revanko contratou a Nexus Black.** Queria transformar o Vael em arma e em fonte de energia. A Nexus Black montou o laboratório **dentro da Cidadela**, que chamava em código de **Sítio Zero**.
-4. **Os quatro cientistas descobriram o que o Vael é de verdade:** uma **porta**. O núcleo guarda memórias e consciência de tudo que morreu perto dele, e do outro lado existe *algo*.
-5. **O Experimento Limiar.** A diretora tentou abrir a porta de forma controlada. O único humano dentro da câmara era o assistente **Elias Corvo, codinome ECHO**.
-6. **O míssil.** Quando a energia saiu do controle, um dos cientistas avisou a Revanko, que lançou o míssil **R-77 "Lança"** (fabricado na Fábrica 77) para apagar o laboratório e as provas. O míssil acertou o núcleo **aberto**. Foi isso que causou **a Ruptura**: a porta não fechou, rachou.
-7. **Consequências:** a radiação violeta se espalhou; o metal enferruja em dias; as máquinas passaram a agir sozinhas; os animais se corromperam. Alguns povos-fera, porém, receberam **Marcas**, poderes ligados ao Vael. É aí que entram Kaduzar, Baruk, Laika, Sinistra e Lyria.
-8. **Echo voltou.** Meses depois, um humano sem memória aparece no Bosque Sussurro. Ele ouve as vozes dos mortos e não sabe se é Elias ou *o que estava do outro lado usando o corpo dele*. **Esse é o grande mistério do jogo.**
+1. **Klep 22b não é a Terra.** É um planeta distante, com ruínas de uma civilização extinta, **Os Antigos**. No centro do continente fica a **Cidadela**, construída em volta de um núcleo de cristal violeta, o **Vael**, que guarda memórias de tudo que viveu e morreu perto dele.
+2. **A Revanko é uma corporação de armas da Terra.** Ela colonizou o litoral, abriu o Porto Ferrugem e trouxe operários para minerar o Vael, que armazena energia de forma absurda.
+3. **A Expedição Nexus.** A Revanko financiou uma equipe de **5 cientistas da Terra** e um assistente para estudar o núcleo. Eles montaram o laboratório **Nexus Black** dentro da Cidadela.
+4. **O que eles descobriram:** o Vael é uma **porta**, e do outro lado existe *algo*.
+5. **O Experimento Limiar.** A diretora tentou abrir a porta. O assistente **Elias Corvo**, codinome **ECHO**, estava dentro da câmara.
+6. **O míssil.** A energia saiu do controle. A chefe de segurança chamou a Revanko, que lançou o míssil **R-77 "Lança"**, fabricado na Fábrica 77, para apagar o laboratório. O míssil acertou o núcleo **aberto**. Isso foi **a Ruptura**.
+7. **A transformação.** O Vael fundiu cada cientista com a memória de um animal antigo de Klep e **amplificou o sentimento mais forte de cada um**. Eles sobreviveram, mas viraram feras com poderes, as **Marcas**, e cada um perdeu um pouco da própria humanidade.
+8. **Echo não virou fera.** Como estava no centro da porta, virou outra coisa: um **receptáculo**. Ele consegue **absorver as Marcas** dos outros.
+9. **A grande reviravolta.** A diretora (hoje Sinistra) **sempre soube disso**. O plano dela era fazer Echo reunir todas as Marcas e voltar ao núcleo, porque só assim a porta abre por completo. **Ao vencer os bosses, o jogador está cumprindo o plano dela sem saber.**
 
 ### Linha do tempo (Ciclo = ano local)
 
 | Ciclo | Acontecimento |
 |---|---|
-| ??? | Povos-fera constroem a Cidadela |
-| 0 | Revanko pousa no litoral e funda o Porto Ferrugem |
+| ??? | Os Antigos constroem a Cidadela e desaparecem |
+| 0 | A Revanko pousa no litoral e funda o Porto Ferrugem |
 | 3 | Descoberta do Vael na Pedreira Velha |
 | 9 | Inauguração da Fábrica 77 |
 | 14 | Desabamento da Pedreira ("Noite das 31 lanternas") |
-| 18 | Nexus Black chega e abre o Sítio Zero dentro da Cidadela |
+| 18 | Chega a Expedição Nexus e o laboratório Nexus Black é montado dentro da Cidadela |
 | 22 | **Experimento Limiar → Míssil → A Ruptura** |
-| 22 + 40 dias | Revanko explode a ponte e abandona a região |
-| 23 | **Início do jogo.** Echo aparece no Bosque Sussurro |
+| 22 + 40 dias | A Revanko explode a ponte e abandona a região |
+| 23 | **Início do jogo.** Echo acorda no Bosque Sussurro, sem memória |
 
 ---
 
-## 1. Os quatro cientistas da Nexus Black
+## 1. O protagonista: ECHO
 
-Cada um tem **4 páginas de diário** espalhadas pelo mapa (16 no total). Juntar todas revela a verdade.
+- **Quem é:** Elias Corvo, 24 anos, assistente de laboratório da expedição. Era o mais jovem e o único que não era cientista formado.
+- **Começo do jogo:** acorda no Bosque Sussurro sem memória, ouvindo vozes nas árvores. No pulso, um crachá do Nexus com o próprio rosto arranhado.
+- **Por que ele luta:** quer saber quem é, o que aconteceu e voltar para casa. Aos poucos, descobre que os monstros da região são os colegas dele.
+- **Estilo de jogo:** ninja sci-fi. Furtividade, mobilidade e combate rápido.
 
-| Cientista | Função | Segredo | Onde estão os diários |
-|---|---|---|---|
-| **Dra. Ilsa Moraine** | Diretora, física do Vael | Queria abrir a porta porque acredita que a filha morta "está lá" | Cidadela, Mirante, Torre de Rádio, Bosque |
-| **Dr. Tobias Venn** | Engenheiro de armas, contato com a Fábrica 77 | Projetou o míssil e sabia para onde ele seria apontado | Fábrica 77, Posto de Gasolina, Porto |
-| **Dra. Kiri Aldo** | Bióloga | Descobriu que os povos-fera são nativos e que as Marcas vêm do Vael; tentou proteger a Vila | Vila de Laika, Fazenda, Covil do Baruk, Caverna |
-| **Dr. Hollis Reyne** | Chefe de segurança | **Foi ele quem pediu o míssil.** Está vivo e escondido | Farol, Praia do Coelho, Ponte Quebrada, Pedreira |
+### Kit inicial
+| Habilidade | O que faz |
+|---|---|
+| **Lâmina de Corrente** | Era um cabo de ancoragem de equipamento da expedição e virou arma. Ataca à distância, **puxa Echo até pontos altos** (gancho) e **puxa inimigos** para perto ou para fora de plataformas |
+| **Furtividade** | Agachar na sombra, andar sem barulho e **eliminação silenciosa** por trás |
+| **Escuta** | Ouve os ecos dos mortos no Vael. Revela pistas e diálogos escondidos |
+
+### Marcas absorvidas dos bosses (progressão)
+Cada boss vencido dá um poder novo **e abre áreas novas do mapa**.
+
+| Boss | Marca absorvida | Abre caminho para... |
+|---|---|---|
+| Kaduzar | **Passo Sombrio**: teleporte curto com rastro roxo | Atravessar a Ponte Quebrada e abismos |
+| Laika | **Ilusão**: cria uma cópia de si que distrai inimigos | Passar pelas sentinelas da Fábrica 77 |
+| Baruk | **Égide**: escudo de Vael que bloqueia tiros e radiação | Entrar nas zonas de radiação forte |
+| Lyria | **Faro da Caçadora**: vê inimigos e caminhos através das paredes | Navegar a Caverna do Corvo no escuro |
+| Sinistra | **Espelho**: copia a habilidade de qualquer inimigo | Final do jogo |
 
 ---
 
-## 2. Locais de interesse (POIs) refeitos
+## 2. A Expedição Nexus: os cientistas que viraram bosses
 
-Formato de cada um: **O que era → O que aconteceu → O que é hoje → O que tem para o jogador.**
+O Vael amplificou **o sentimento mais forte** de cada um. É isso que define a personalidade de boss e o tipo de luta.
 
-### 🏰 A Cidadela (centro do mapa)
-- **O que era:** templo e fortaleza dos povos-fera, construído em volta do núcleo de Vael. Torres de pedra negra com veios violetas, muito mais altas que qualquer prédio humano.
-- **O que aconteceu:** a Nexus Black instalou o Sítio Zero lá dentro. O míssil atingiu o núcleo.
-- **Hoje:** está cercada por uma **cúpula de energia violeta**, metade pedra antiga e metade laboratório destruído. Aparece de qualquer ponto do mapa.
-- **Para o jogador:** objetivo final. Só se entra depois de quebrar **4 selos** (um por região). O caminho secreto passa pela Caverna do Corvo.
+### 🐆 KADUZAR — antes, Dr. Caio Azar
+- **Na Terra:** cartógrafo e explorador da expedição. Mapeou Klep 22b inteiro a pé.
+- **Sentimento amplificado:** **medo.** Ele nunca parou de fugir desde a explosão.
+- **Hoje:** guepardo veloz que vive em movimento entre o Bosque e o Mirante. Ataca e some.
+- **Luta de boss:** perseguição. Ele teleporta pela arena deixando rastros roxos, e o jogador precisa prever onde ele vai aparecer e prendê-lo com a Lâmina de Corrente.
+- **Diário-chave:** *"Eu desenhei o mapa deste lugar inteiro. Agora não consigo parar de correr por ele."*
 
-### 🏭 Fábrica 77
-- **O que fabricava:** armas da Revanko. A **Linha 77** fazia **armas movidas a Vael** (rifles de energia, granadas de pulso) e montou, em segredo, o **míssil R-77 "Lança"**.
-- **Por que foi abandonada:** depois da Ruptura, todo o Vael estocado no armazém **ficou instável** e começou a explodir sozinho. Os operários fugiram e deixaram as máquinas ligadas.
-- **Hoje:** a linha de montagem **continua funcionando sozinha**, mas produz **drones corrompidos** em vez de armas. Explica de onde vem boa parte dos inimigos.
-- **Para o jogador:** dungeon industrial. Puzzle: desligar as 3 caldeiras. Encontra a planta do míssil (diário de Venn) e o melhor armamento do jogo.
+### 🦊 LAIKA — antes, Dra. Kiri Aldo
+- **Na Terra:** bióloga. Cuidava da saúde dos operários na vila.
+- **Sentimento amplificado:** **proteção.** Ela defende os sobreviventes a qualquer custo.
+- **Hoje:** raposa que protege a vila com ilusões. Ela acha que Echo é o culpado de tudo e quer mantê-lo longe.
+- **Luta de boss:** várias Laikas na arena e só uma verdadeira. Usar a Escuta revela qual é.
+- **Por que a vila tem o nome dela:** na noite da Ruptura, já transformada, ela levou as criaturas para longe com cópias de si mesma. Os moradores não sabem que a raposa é a doutora que cuidava deles.
+
+### 🐻 BARUK — antes, Dr. Tobias Venn
+- **Na Terra:** engenheiro. Projetou a blindagem do laboratório **e o míssil R-77**.
+- **Sentimento amplificado:** **culpa.** Na explosão, tentou cobrir os colegas com o escudo do reator.
+- **Hoje:** urso gigante que se isolou na montanha, protegendo refugiados no antigo posto florestal (o Covil). Não deixa ninguém se aproximar.
+- **Luta de boss:** tanque. Escudo frontal quase indestrutível, então é preciso furtividade e o gancho para atacar por trás e por cima.
+- **Diário-chave:** *"Eu construí a parede que protegeu a gente e a lança que nos atravessou. As duas funcionaram."*
+
+### 🐺 LYRIA — antes, Hollis Reyne
+- **Na Terra:** chefe de segurança da expedição, contratada direto pela Revanko.
+- **Sentimento amplificado:** **dever.** Continua obedecendo ordens que ninguém mais dá.
+- **Foi ela que chamou o míssil.** Depois, explodiu a Ponte por ordem da Revanko.
+- **Hoje:** loba caçadora que patrulha a Fábrica 77 e a Ponte, ainda "contendo a zona".
+- **Luta de boss:** espelho do Echo. Ela também é furtiva, some na sombra e caça pelo som. Quem for visto primeiro perde.
+- **Diário-chave:** *"Contenção total. Eu disse as palavras. O céu respondeu em roxo."*
+
+### 🐼 SINISTRA — antes, Dra. Ilsa Moraine
+- **Na Terra:** diretora da expedição, a maior especialista em energia do planeta.
+- **Sentimento amplificado:** **obsessão.** Acredita que a filha morta está do outro lado da porta.
+- **Hoje:** panda imponente, a mais poderosa de todos (o "nível 300"). Vive no coração da Cidadela, esperando Echo.
+- **O plano dela:** guia Echo em segredo, com mensagens de rádio e diários "achados" no caminho, para que ele absorva as outras Marcas.
+- **Luta final:** ela **copia as 4 Marcas** que Echo absorveu e usa contra ele. Teleporte, ilusões, escudo e faro, tudo ao mesmo tempo.
+
+### Depois de vencidos
+Os bosses **não morrem.** Ao perder a Marca, cada um recupera um pouco da humanidade e vai para a Vila, onde vira NPC com falas, quests e pedaços da verdade. O hub vai enchendo com a equipe da expedição.
+
+---
+
+## 3. Final do jogo (proposta)
+
+No núcleo, com 5 Marcas, Echo pode:
+- **Abrir a porta:** o que estava do outro lado entra em Klep 22b. Final sombrio e gancho para a sequência.
+- **Fechar a porta:** Echo devolve as Marcas ao Vael e fica preso no núcleo para sempre. Os cientistas voltam a ser humanos.
+- **Final secreto** (com todos os diários coletados): acender o **Farol da Ira** em verde antes da luta, chamar o navio de resgate e levar todos de volta à Terra.
+
+---
+
+## 4. Locais de interesse (POIs)
+
+Formato: **O que era → O que aconteceu → O que é hoje → O que tem para o jogador.**
+
+### 🏰 A Cidadela + Laboratório Nexus Black (centro do mapa)
+- **O que era:** templo dos Antigos, construído em volta do núcleo de Vael. Torres de pedra negra com veios violetas.
+- **O laboratório:** a expedição montou o **Nexus Black** dentro dela, com contêineres, cabos e reatores enfiados na pedra antiga.
+- **Hoje:** cercada por uma **cúpula de energia violeta**. Aparece de qualquer ponto do mapa.
+- **Para o jogador:** objetivo final. Só se entra com as 4 Marcas. O caminho de verdade passa pela Caverna do Corvo.
+
+### 🏭 Fábrica 77 — território da Lyria
+- **O que fabricava:** armas da Revanko. A **Linha 77** fazia **armas movidas a Vael** e montou, em segredo, o **míssil R-77**.
+- **Por que foi abandonada:** depois da Ruptura, o Vael estocado ficou instável e começou a explodir sozinho. Os operários fugiram e deixaram as máquinas ligadas.
+- **Hoje:** a linha de montagem segue sozinha e fabrica **drones corrompidos**, que são a origem de boa parte dos inimigos.
+- **Para o jogador:** dungeon de furtividade. Puzzle: desligar as 3 caldeiras. Tem a planta do míssil e a arena da Lyria.
 
 ### ⚓ Porto Ferrugem
-- **O que era:** porta de entrada da colônia. **Chegavam** navios com máquinas, comida enlatada, remédios e trabalhadores. **Saíam** cristais de Vael e armas da Revanko para outros planetas.
-- **Por que "Ferrugem":** a radiação violeta acelera a corrosão. Depois da Ruptura, tudo de metal enferrujou em semanas. O nome era apelido e virou oficial.
-- **O navio:** o cargueiro **Aurora de Ferro** estava atracando na noite da Ruptura e encalhou. Nos papéis, a carga era "grãos agrícolas". Na verdade eram **caixas de Vael contrabandeado**, que a Revanko tirava escondida da inspeção.
-- **Para o jogador:** o navio encalhado vira mini-dungeon inclinada. Tem o manifesto de carga falso e o real, que provam o contrabando.
+- **O que era:** porta de entrada da colônia. **Chegavam** naves e navios com máquinas, comida, remédios e operários da Terra. **Saíam** cristais de Vael e armas.
+- **Por que "Ferrugem":** a radiação violeta acelera a corrosão. Depois da Ruptura, tudo de metal enferrujou em semanas.
+- **O navio:** o cargueiro **Aurora de Ferro** encalhou na noite da Ruptura. Nos papéis, a carga era "grãos agrícolas". Na verdade, **Vael contrabandeado**.
+- **Para o jogador:** mini-dungeon no navio inclinado, com o manifesto falso e o real.
 
 ### 🗼 Farol da Ira
-- **Para que servia:** guiar os navios pelos **Dentes de Klep**, recifes que cercam a baía, e avisar sobre as **tempestades violetas**. Os sinais usavam um código de luz:
+- **Para que servia:** guiar os navios pelos recifes **Dentes de Klep** e avisar das **tempestades violetas**.
   - 🟢 verde fixo: porto livre
   - 🔴 vermelho piscando: tempestade, não entre
-  - 🟣 três piscadas violetas: **código secreto do contrabando**, "carga especial chegando"
-- **Por que "da Ira":** depois da Ruptura, a luz ficou violeta e não desliga mais. Ela **atrai as criaturas corrompidas** e o faroleiro, Otto Brand, enlouqueceu. Os moradores dizem que o farol "está com raiva".
-- **Para o jogador:** quest para recuperar o controle do farol. Puzzle de sequência de luzes. No final do jogo, acender o farol em verde **chama o único navio de resgate**.
+  - 🟣 três piscadas violetas: **código do contrabando**
+- **Por que "da Ira":** a luz travou no violeta, atrai criaturas e enlouqueceu o faroleiro Otto Brand.
+- **Para o jogador:** puzzle de sequência de luzes e chave do **final secreto**.
 
-### 🔭 Mirante
-- **Por que existe:** a Revanko construiu o Mirante como **posto de observação de testes de artilharia**. Dali os engenheiros viam onde as armas caíam no vale. Depois virou ponto de lazer dos trabalhadores, com bancos, telescópio público e cartões-postais.
-- **O que viu:** foi o único lugar de onde se viu o **míssil passar** e o clarão violeta subir da Cidadela. Há um diário de Ilsa e um rolo de filme queimado de uma câmera de turista.
-- **Para o jogador:** ponto de exploração. Usar o telescópio **revela a região no mapa** e desbloqueia teleporte rápido. Do alto se vê a Cidadela inteira.
+### 🔭 Mirante — território do Kaduzar
+- **Por que existe:** posto de observação dos **testes de artilharia** da Revanko. Depois virou ponto de lazer, com telescópio e cartões-postais.
+- **O que viu:** foi o único lugar de onde se viu o míssil passar.
+- **Para o jogador:** o telescópio revela a região no mapa e libera viagem rápida. Arena do Kaduzar.
 
 ### 🌲 Bosque Sussurro
-- **O que é:** as árvores cresceram sobre veios de Vael. O cristal guarda memórias, por isso **as árvores repetem vozes**: são as últimas palavras de quem morreu na Ruptura.
-- **Para o jogador:** é onde o jogo começa e onde Echo acorda. Mecânica: seguir as vozes certas para não se perder. Tem colecionáveis de **ecos** (frases curtas, cada uma de uma pessoa).
+- As árvores cresceram sobre veios de Vael e **repetem as últimas palavras** de quem morreu na Ruptura.
+- **Para o jogador:** começo do jogo e tutorial (furtividade, gancho e Escuta). Colecionáveis de **ecos**.
 
 ### 🐦‍⬛ Caverna do Corvo
-- **O que era:** lugar sagrado do Povo Corvo, os guardiões da memória. As paredes têm **murais antigos** que contam a história da Cidadela.
-- **Hoje:** os corvos que vivem ali têm olhos violetas e obedecem a um corvo gigante, **O Guardião**.
-- **Para o jogador:** primeira dungeon de verdade. Chefe: o Guardião. No fundo, um túnel leva aos **subterrâneos da Cidadela**.
+- **O que era:** santuário dos Antigos, com **murais** que contam a história da Cidadela e da porta.
+- **Hoje:** escura e cheia de corvos de olhos violetas comandados pelo **Guardião**, um corvo gigante.
+- **Para o jogador:** precisa do Faro da Lyria. Leva aos subterrâneos da Cidadela.
+- **Detalhe:** o sobrenome de Echo é **Corvo**. Coincidência? (mistério para a sequência)
 
-### 🏘️ Vila de Laika
-- **O que era:** vila dos operários humanos e de famílias nativas. Tinha mercado, escola e clínica.
-- **Por que tem esse nome:** antes se chamava **Vila Operária 2**. Na noite da Ruptura, Laika defendeu a vila sozinha, espalhando **iscas e cópias** para levar as criaturas para longe. Os moradores rebatizaram a vila em homenagem a ela.
-- **Para o jogador:** **hub principal**, com loja, NPCs, quadro de missões e a clínica da Dra. Kiri.
+### 🏘️ Vila de Laika — hub
+- Antes "Vila Operária 2", onde moravam os operários da Terra. Rebatizada em homenagem à raposa que a defendeu.
+- **Para o jogador:** loja, quadro de missões e o lugar para onde vão os cientistas depois de vencidos.
 
 ### 🌾 Moinho & Silo
-- **O que era:** moía o grão da colônia.
-- **Segredo:** o silo 2 nunca guardou grão. Era o **depósito de Vael contrabandeado** antes de ir para o porto, a mesma rota do Aurora de Ferro.
-- **Hoje:** o moinho gira sozinho, movido pelo vento violeta, e gera energia para a Vila.
-- **Para o jogador:** quest de proteger o moinho, que é a energia da Vila. Puzzle para abrir o silo secreto.
+- O moinho moía grão para a colônia. O **silo 2** era depósito de Vael contrabandeado.
+- **Hoje:** o moinho gira com o vento violeta e gera energia para a Vila.
 
 ### ⛏️ Pedreira Velha
-- **O que era:** onde o Vael foi descoberto. Primeira mina da Revanko.
-- **Tragédia:** no Ciclo 14 houve um **desabamento** com 31 mineiros presos. A Revanko fechou o túnel e declarou "acidente sem vítimas". Os moradores penduram **31 lanternas** todo ano.
-- **Para o jogador:** os mineiros mortos são **ecos** que pedem para ser encontrados. Quest secundária emocional. Recompensa: picareta de Vael, que quebra as pedras roxas do mapa.
+- Onde o Vael foi descoberto. No Ciclo 14, um **desabamento** matou 31 mineiros e a Revanko declarou "acidente sem vítimas".
+- **Para o jogador:** quest emocional dos 31 ecos. Recompensa: picareta que quebra as pedras roxas.
 
 ### 🚜 Fazenda Revanko
-- **Oficialmente:** fazenda que alimentava os trabalhadores.
-- **Na real:** campo de testes. As plantações eram regadas com **água contaminada de Vael** para estudar os efeitos. Os espantalhos eram **alvos de tiro**.
-- **Hoje:** plantas mutantes gigantes e espantalhos que se mexem.
-- **Para o jogador:** área de coleta de ingredientes e inimigos-planta. Diário da Kiri: "não são plantas doentes. São plantas acordando."
+- **Oficialmente:** alimentava os trabalhadores. **Na real:** campo de testes com água contaminada de Vael. Espantalhos eram alvos de tiro.
+- **Hoje:** plantas mutantes e espantalhos que se mexem.
 
 ### 🌉 Ponte Quebrada
-- **Por que quebrou:** **não foi o míssil.** Quarenta dias depois da Ruptura, a Revanko **explodiu a ponte de propósito** para isolar a região e impedir que sobreviventes chegassem ao porto e contassem a verdade.
-- **Para o jogador:** há marcas de explosivo, um cartaz de "ZONA DE QUARENTENA" e um diário de Reyne. Kaduzar atravessa com teleporte; os outros, por um caminho mais longo.
+- Quarenta dias depois da Ruptura, a Revanko mandou **explodir a ponte** para isolar a região. Foi Hollis Reyne, a Lyria, quem colocou as cargas.
+- **Para o jogador:** só dá para atravessar com o Passo Sombrio do Kaduzar.
 
 ### 🏔️ Covil do Baruk
-- **O que era:** antigo posto de guarda-florestal da Revanko, construído em cima da toca ancestral do Povo Urso.
-- **Hoje:** Baruk transformou o local em **abrigo de refugiados**. Ninguém entra sem a permissão dele.
-- **Para o jogador:** região de montanha e neve violeta. Quest para ganhar a confiança de Baruk e desbloqueá-lo como personagem.
+- Antigo posto florestal na montanha. O Baruk vive ali e protege refugiados, que o veem como um guardião e não sabem que ele é o engenheiro do míssil.
+- **Para o jogador:** neve violeta, escalada com o gancho e arena do Baruk.
 
 ### 🏖️ Praia do Coelho
-- **Por que o nome:** uma rocha gigante com formato de coelho, ponto de piquenique dos operários.
-- **Hoje:** a maré traz **destroços e garrafas com mensagens** do Aurora de Ferro e de outros barcos.
-- **Para o jogador:** colecionáveis em garrafas, pescaria e um esconderijo de Reyne numa caverna da maré baixa.
+- Rocha com formato de coelho, antigo ponto de piquenique. A maré traz **garrafas com mensagens** e destroços do Aurora de Ferro.
 
 ### 📡 Torre de Rádio
-- **O que era:** comunicação da colônia com os navios e com a sede da Revanko fora do planeta.
-- **Hoje:** transmite em loop uma **mensagem de SOS numa frequência violeta**. No fim da gravação, alguém sussurra o nome "Elias"...
-- **Para o jogador:** puzzle de sintonizar frequências. Cada frequência certa desbloqueia uma gravação (log de áudio).
+- Transmite um **SOS em loop** numa frequência violeta. Também é por aqui que **Sinistra manda mensagens** para guiar Echo, fingindo ser uma sobrevivente.
 
-### ⛽ Posto 9 (Posto de Gasolina)
-- **O que era:** o único posto da rodovia entre o Porto e a Fábrica 77. Parada dos caminhoneiros que levavam armas e Vael.
-- **Hoje:** o último comboio está parado na pista, com caminhões abertos e cargas saqueadas.
-- **Para o jogador:** zona de saque, pichações dos caminhoneiros, cartazes de "procurado" e um diário de Venn esquecido no banheiro.
+### ⛽ Posto 9
+- Único posto da rodovia Porto–Fábrica. O último comboio está parado na pista, saqueado, com pichações e cartazes de "procurado".
 
 ---
 
-## 3. Como espalhar a história (contar pelo ambiente)
+## 5. Como espalhar a história
 
-| Tipo | Quantidade sugerida | Função |
+| Tipo | Quantidade | Função |
 |---|---|---|
-| **Diários dos cientistas** | 16 (4 por cientista) | A verdade principal |
-| **Cartazes e avisos** | ~20 | Mostram a Revanko "oficial" e mentirosa |
-| **Logs de rádio** | 8 | Vozes da noite da Ruptura |
-| **Garrafas na praia** | 10 | Histórias de gente comum |
-| **Murais antigos** | 6 (na Caverna e na Cidadela) | História dos povos-fera |
-| **Ecos do Bosque** | 31 (um por mineiro) | Colecionável emocional |
-| **Descrição de itens** | Todos os itens | Detalhes do mundo em 2 ou 3 linhas |
+| **Diários dos 5 cientistas** | 20 (4 cada) | A verdade principal. Antes da transformação, viram pistas; depois, viram pistas *sobre os bosses* |
+| **Cartazes e avisos** | ~20 | A Revanko "oficial" e mentirosa |
+| **Logs de rádio** | 8 | A noite da Ruptura e as mensagens falsas de Sinistra |
+| **Garrafas na praia** | 10 | Gente comum |
+| **Murais dos Antigos** | 6 | A origem da Cidadela e da porta |
+| **Ecos do Bosque** | 31 | Colecionável emocional |
+| **Descrição de itens** | Todos | Detalhes do mundo em 2 ou 3 linhas |
 
-**Regra de ouro:** cada texto curto conta **uma coisa só** e deixa **uma pergunta**. Ninguém lê parede de texto em jogo, menos ainda no celular.
+**Regra de ouro:** cada texto conta **uma coisa só** e deixa **uma pergunta**.
 
 ---
 
-## 4. Textos de exemplo (prontos para usar)
+## 6. Textos de exemplo
 
 ### 📜 Cartazes
 
-**Cartaz — Porto Ferrugem**
+**Porto Ferrugem**
 > **REVANKO — FORJANDO O FUTURO DE KLEP 22b**
-> Trabalhe 12 ciclos. Volte para casa rico.
-> *Vagas abertas: Fábrica 77 · Pedreira · Porto*
+> Trabalhe 12 ciclos. Volte para a Terra rico.
+> *Vagas: Fábrica 77 · Pedreira · Porto*
 
-**Cartaz — Ponte Quebrada**
+**Ponte Quebrada**
 > ⚠ **ZONA DE QUARENTENA — ORDEM REVANKO 22-B**
 > Travessia proibida. Infratores serão contidos.
 > *A Revanko cuida de você.*
+> *(pichado embaixo: "Cuida enterrando.")*
 
-*(Alguém pichou embaixo: "Cuida enterrando.")*
+**Laboratório Nexus Black**
+> **EXPEDIÇÃO NEXUS — EQUIPE**
+> Dra. I. Moraine (Diretora) · Dr. T. Venn (Engenharia) · Dra. K. Aldo (Biologia) · Dr. C. Azar (Cartografia) · H. Reyne (Segurança) · E. Corvo (Assistente)
+> *"A Terra conta com vocês."*
 
-**Aviso — Fábrica 77, vestiário**
-> Lembrete: o conteúdo da Linha 77 é **CONFIDENCIAL**.
-> Comentários sobre "luz roxa" ou "barulho nas paredes" devem ser levados ao supervisor, e não aos colegas.
-
-**Cartaz da Vila de Laika (feito à mão)**
-> VILA DE LAIKA
-> Antes "Vila Operária 2".
-> Ela ficou quando todo mundo fugiu.
+*(O jogador encontra este cartaz cedo, sem saber que cada nome é um boss. Ao vencer cada um, o nome aparece riscado e o animal desenhado por cima.)*
 
 ### 📓 Diários
 
-**Diário de Ilsa Moraine — Página 1 (Mirante)**
+**Dra. Ilsa Moraine — Página 1 (Mirante)**
 > Hoje subi ao Mirante pela primeira vez. Os engenheiros usam o telescópio para ver onde as bombas caem. Eu usei para olhar a Cidadela.
 > Ela não parece construída. Parece *crescida*.
-> Os nativos dizem que o cristal lá dentro "lembra". Eu acho que ele chama.
+> Se a porta lembra de todos que morreram... então ela lembra da Ana.
 
-**Diário de Tobias Venn — Página 3 (Fábrica 77)**
-> O pedido chegou com o selo vermelho da diretoria: "R-77, montagem prioritária, alvo a definir".
-> Alvo a definir. Num planeta onde não há guerra.
+**Dra. Kiri Aldo — Página 3 (Vila, depois da Ruptura)**
+> Acordei e minhas mãos estavam cobertas de pelo ruivo.
+> Hoje fiz uma cópia de mim mesma sem querer. Ela sorriu para mim e sumiu em fumaça roxa.
+> Os moradores me chamam de "a raposa". Ninguém pergunta onde está a doutora.
+
+**Dr. Tobias Venn — Página 3 (Fábrica 77)**
+> Pedido com selo vermelho: "R-77, montagem prioritária, alvo a definir".
+> Alvo a definir. Num planeta sem guerra.
 > Eu sei para onde ele vai apontar. Assinei mesmo assim.
 
-**Diário de Kiri Aldo — Página 2 (Vila de Laika)**
-> A raposa que ajuda na clínica criou uma cópia de si mesma hoje. Do nada. A cópia sorriu para mim e sumiu em fumaça roxa.
-> Não é mutação. É herança.
-> Eles sempre tiveram isso. O Vael só acordou.
+**Dr. Caio Azar — Página 4 (Bosque)**
+> Corri a noite inteira. Quando parei, estava do outro lado do vale, sem ter atravessado nada.
+> Deixei um rastro roxo no ar.
+> Se eu parar de correr, ela me alcança. A luz. A lembrança. Não sei mais.
 
-**Diário de Hollis Reyne — Página 4 (Praia do Coelho)**
-> Eu fiz a ligação. Disse "contenção total".
-> Achei que o míssil fecharia a porta.
-> Eu vi o clarão do Farol. Depois vi o céu ficar roxo.
-> Se alguém achar isto: não fui eu que abri. Mas fui eu que impedi de fechar.
+**Hollis Reyne — Página 2 (Ponte Quebrada)**
+> Ordem 22-B recebida. Explosivos instalados nos pilares 2 e 4.
+> Tem gente do outro lado acenando.
+> Ordem é ordem. Ordem é ordem. Ordem é ordem.
 
-### 📻 Logs de rádio (Torre de Rádio)
+### 📻 Logs de rádio
 
-**LOG 01 — Frequência 77.3**
-> — Aqui Sítio Zero, a leitura passou de mil... Ilsa, ele ainda está lá dentro!
+**LOG 01 — Frequência 77.3 (a noite da Ruptura)**
+> — Diretora, a leitura passou de mil... o Elias ainda está lá dentro!
 > — Mantenha o limiar aberto. Só mais um pouco.
 > — ELIAS, SAI DAÍ—
 > *[ruído]*
 
-**LOG 08 — Frequência violeta (loop)**
-> *SOS. SOS. Qualquer navio. Klep 22b. Não confiem na Revanko.*
-> *[silêncio de 12 segundos]*
-> *...Elias?*
+**LOG 05 — "Sobrevivente" (é a Sinistra)**
+> *Garoto... você me ouve? Eu sei quem você é. Os monstros que te atacam guardam o que tiraram de você.*
+> *Pegue de volta. Depois venha até a Cidadela. Eu te explico tudo.*
 
-### 🍾 Garrafas (Praia do Coelho)
-
-> **Garrafa 3**
-> Mãe, o navio ficou preso na baía. Disseram que a carga é grão, mas grão não brilha. Se essa garrafa chegar, diz pro Tito que eu volto. — Rui, marinheiro do Aurora de Ferro
-
-### 🪨 Mural (Caverna do Corvo)
-
-> *Pinturas em pedra: corvos voando em volta de uma torre. Um coração violeta no centro. Figuras de animais em pé, de mãos dadas, formando um círculo.*
-> **Inscrição traduzida:** "O coração lembra. Quem o abre, é lembrado."
+### 🪨 Mural dos Antigos (Caverna do Corvo)
+> *Pinturas: figuras altas e sem rosto em volta de um coração violeta. Uma delas atravessa o coração e sai do outro lado com cinco sombras de animais em volta.*
+> **Inscrição traduzida:** "O coração lembra. Quem carrega as cinco marcas, abre o que não deve ser lembrado."
 
 ### 🌲 Ecos do Bosque
-
 > *"Não solta a minha mão."*
 > *"Eu fecho a porta, vai!"*
-> *"Que luz bonita..."*
+> *"Elias... corre."*
 
 ---
 
-## 5. Descrição de itens (exemplos)
+## 7. Descrição de itens
 
-**Armas**
-- **Rifle Revanko RK-9** — *"Confiável, barato e feito aos milhares. A Revanko dizia que um RK-9 nunca falha. Os operários que montavam diziam o contrário."*
-- **Lança de Pulso L-77** — *Arma de Vael da Linha 77. Dispara energia comprimida. "Uso restrito. Não exponha à luz roxa." Tudo aqui é luz roxa.*
-- **Escopeta do Faroleiro** — *Otto Brand mantinha esta escopeta ao lado da lâmpada. Ninguém sabe em quem ele atirava.*
+**Armas e equipamentos**
+- **Lâmina de Corrente** — *Cabo de ancoragem padrão da Expedição Nexus, modelo C-4. Alguém afiou a ponta com pedra de Vael. Esse alguém pode ter sido você.*
+- **Rifle Revanko RK-9** — *"Confiável, barato e feito aos milhares." Os operários que montavam diziam o contrário.*
+- **Lança de Pulso L-77** — *Arma de Vael da Linha 77. "Não exponha à luz roxa." Tudo aqui é luz roxa.*
 
 **Consumíveis**
 - **Ração Revanko Nº 4** — *Sabor "carne". Validade: 40 ciclos. Ninguém nunca descobriu de que carne.*
-- **Chá do Bosque** — *Feito com folhas que sussurram. Cura ferimentos. Alguns dizem que, ao beber, ouvem o nome de alguém querido.*
-- **Seringa de Estabilização** — *Fórmula da Dra. Kiri para quem foi exposto ao Vael. O rótulo diz "Teste 14". Os 13 anteriores não têm rótulo.*
+- **Chá do Bosque** — *Feito com folhas que sussurram. Cura ferimentos. Alguns ouvem o nome de alguém querido ao beber.*
+- **Seringa de Estabilização** — *Fórmula da Dra. Kiri. Rótulo: "Teste 14 — para mim". Os 13 anteriores não têm rótulo.*
 
 **Itens-chave**
-- **Crachá Nível 5 — Sítio Zero** — *Pertencia a "E. Corvo, assistente". A foto foi arranhada até não sobrar rosto.*
-- **Fragmento de Vael** — *Morno ao toque. Se você segurar por tempo demais, começa a lembrar de coisas que nunca viveu.*
-- **Bússola Quebrada** — *Encontrada no Aurora de Ferro. Não aponta para o norte. Aponta sempre para a Cidadela.*
+- **Crachá Nível 5 — Nexus Black** — *"E. Corvo, assistente." A foto foi arranhada até não sobrar rosto.*
+- **Fragmento de Vael** — *Morno ao toque. Se segurar por tempo demais, você começa a lembrar de coisas que nunca viveu.*
+- **Bússola Quebrada** — *Não aponta para o norte. Aponta sempre para a Cidadela.*
+- **Foto de Família** — *Uma mulher de jaleco e uma menina na frente de um prédio da Terra. Atrás: "Ana, 7 anos. Volto logo."*
 
-**Materiais**
-- **Sucata Enferrujada** — *Tudo de metal em Klep apodrece. Mas sucata ainda é sucata.*
-- **Pena de Corvo Violeta** — *Os corvos da caverna nunca a soltam vivos.*
-
----
-
-## 6. Personagens dentro da história
-
-| Personagem | Papel na história | Gancho |
-|---|---|---|
-| **Kaduzar** | Mensageiro nativo, o mais rápido da região. Ganhou a Marca Feroz na Ruptura | Viu o míssil passar e quer saber quem o lançou |
-| **Laika** | Heroína da Vila. Defendeu todos com iscas | Protege a Dra. Kiri e desconfia de Echo |
-| **Baruk** | Guardião do Covil, chefe do Povo Urso | Odeia humanos por causa da Pedreira (o irmão dele era um dos 31) |
-| **Sinistra** | Panda andarilha, a mais velha e misteriosa. Copia Marcas | Já esteve dentro da Cidadela antes da Ruptura |
-| **Lyria** | Loba, ex-guarda contratada pela Revanko | Ajudou a explodir a Ponte e carrega essa culpa |
-| **Echo** | Humano sem memória. Ouve os mortos | Elias Corvo ou o que veio do outro lado? |
+**Marcas (ao absorver)**
+- **Marca do Medo (Kaduzar)** — *Você sente vontade de correr e não parar nunca mais. Por enquanto, consegue controlar.*
+- **Marca da Proteção (Laika)** — *Por um segundo, você ouve a voz de cada pessoa que ela salvou.*
+- **Marca da Culpa (Baruk)** — *Pesada. Como carregar uma parede nas costas.*
+- **Marca do Dever (Lyria)** — *Uma voz repete na sua cabeça: "contenção total". Não é a sua voz.*
 
 ---
 
-## 7. Perguntas em aberto (para decidir junto)
+## 8. Perguntas em aberto
 
-1. O Echo é o Elias ou outra coisa usando o corpo dele? Ou deixamos ambíguo até o final?
-2. A Dra. Ilsa está viva dentro da Cidadela?
-3. O Reyne é vilão, ou um arrependido que ajuda no final?
-4. Qual é o nome nativo da Cidadela?
-5. O final abre a porta, fecha a porta ou tem as duas escolhas?
+1. Ordem dos bosses: livre (o jogador escolhe) ou fixa?
+2. Qual é o final canônico para uma futura sequência: abrir ou fechar a porta?
+3. O que existe do outro lado da porta? (pode ficar sem resposta neste jogo)
+4. Os Antigos têm nome?
+5. Echo fala ou é um protagonista silencioso?
